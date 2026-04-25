@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- Poco X3 Pro: 6.67" | 1080x2400 | 20:9 | 395ppi | Android/Chrome -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#080809">
+<title>Fieldwork · Halis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ─────────────────────────────────────────── */
+:root {
+  --accent:#6ee7b7; --accent-dim:rgba(110,231,183,0.12);
+  --accent2:#fbbf24; --accent2-dim:rgba(251,191,36,0.12);
+  --blue:#60a5fa; --blue-dim:rgba(96,165,250,0.12);
+  --pink:#f472b6; --pink-dim:rgba(244,114,182,0.12);
+  --red:#f87171; --red-dim:rgba(248,113,113,0.12);
+  --r:14px; --r-sm:9px;
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+  --app-h:100vh;
+  /* dark defaults */
+  --bg:#080809; --s1:#111113; --s2:#18181b; --s3:#222226;
+  --border:#2a2a2f; --border2:#343439;
+  --text:#ededee; --text2:#8a8a92; --text3:#4a4a52;
+}
+/* LIGHT MODE */
+body.light{
+  --bg:#f4f4f5; --s1:#ffffff; --s2:#ececee; --s3:#e0e0e4;
+  --border:#d4d4d8; --border2:#c0c0c8;
+  --text:#18181b; --text2:#71717a; --text3:#a1a1aa;
+}
+/* ACCENT THEMES */
+body.ac-green  {--accent:#6ee7b7;--accent-dim:rgba(110,231,183,0.14)}
+body.ac-amber  {--accent:#fbbf24;--accent-dim:rgba(251,191,36,0.14)}
+body.ac-blue   {--accent:#60a5fa;--accent-dim:rgba(96,165,250,0.14)}
+body.ac-pink   {--accent:#f472b6;--accent-dim:rgba(244,114,182,0.14)}
+body.ac-violet {--accent:#a78bfa;--accent-dim:rgba(167,139,250,0.14)}
+body.ac-orange {--accent:#fb923c;--accent-dim:rgba(251,146,60,0.14)}
+body.ac-red    {--accent:#f87171;--accent-dim:rgba(248,113,113,0.14)}
+body.ac-teal   {--accent:#2dd4bf;--accent-dim:rgba(45,212,191,0.14)}
+
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html{height:100%;height:-webkit-fill-available;background:var(--bg)}
+body{height:100%;height:-webkit-fill-available;background:var(--bg);color:var(--text);
+  font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  -webkit-transition:background .25s,color .25s;transition:background .25s,color .25s}
+@supports (height:100dvh){:root{--app-h:100dvh}}
+
+/* ── APP SHELL ───────────────────────────────────────────── */
+#app{
+  height:var(--app-h);
+  display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  max-width:430px;margin:0 auto;position:relative;overflow:hidden;
+}
+
+/* ── TOPBAR ──────────────────────────────────────────────── */
+.topbar{
+  padding:calc(var(--sat) + 12px) 15px 10px;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-flex-shrink:0;flex-shrink:0;
+  border-bottom:1px solid var(--border);background:var(--bg);
+}
+.topbar-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.topbar-logo span{color:var(--accent)}
+.icon-pill{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:7px 12px;
+  min-height:36px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;}
+.icon-pill:active{opacity:.6}
+
+/* ── SCREENS ─────────────────────────────────────────────── */
+.screen{
+  -webkit-flex:1;flex:1;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  display:none;
+  /* Ensure scroll works on older iOS */
+  position:relative;
+}
+.screen.active{display:block}
+.pad{padding:18px 18px calc(90px + var(--sab) + 10px)}
+
+/* ── BOTTOM NAV ──────────────────────────────────────────── */
+.nav{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:10px 0 calc(var(--sab) + 6px);
+  background:var(--s1);border-top:1px solid var(--border);
+  display:-webkit-flex;display:flex;
+  -webkit-justify-content:space-around;justify-content:space-around;
+  z-index:100;-webkit-flex-shrink:0;flex-shrink:0;
+}
+.nv{
+  display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;
+  gap:3px;cursor:pointer;padding:4px 12px;border-radius:10px;
+  /* 44px minimum touch target */
+  min-width:60px;min-height:44px;-webkit-justify-content:center;justify-content:center;
+}
+.nv .ni{font-size:22px}
+.nv .nl{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.02em}
+.nv.on .nl{color:var(--accent)}
+.nv:active{opacity:.6}
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.card-hi{border-left:3px solid var(--accent)}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────── */
+.sec-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.sec-sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+
+/* ── BUTTONS — min 44px height ───────────────────────────── */
+.btn{
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  gap:7px;padding:13px 18px;min-height:44px;
+  border-radius:var(--r-sm);border:none;
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:16px;/* ≥16px prevents iOS zoom */
+  font-weight:600;cursor:pointer;width:100%;
+  -webkit-appearance:none;appearance:none;
+}
+.btn:active{opacity:.7}
+.btn-p{background:var(--accent);color:#080809}
+.btn-s{background:var(--s2);color:var(--text);border:1px solid var(--border2)}
+.btn-d{background:var(--red-dim);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+.btn-g{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-sm{padding:10px 14px;font-size:14px;border-radius:8px;min-height:40px}
+.btn-row{display:-webkit-flex;display:flex;gap:8px}
+.btn-row .btn{-webkit-flex:1;flex:1}
+
+/* ── INPUTS — font-size ≥16px prevents iOS auto-zoom ──────── */
+.ig{margin-bottom:13px;padding-left:0;padding-right:0}
+.il{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px;display:block}
+/* Modal içindeki her .ig öğesi padding alır */
+.modal-sh .ig{padding:0}
+.modal-sh .il{padding-left:0}
+.modal-sh .btn-row{margin-top:8px}
+.inp{
+  width:100%;background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--r-sm);color:var(--text);
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:16px;/* CRITICAL: prevents iOS zoom on focus */
+  padding:12px 14px;min-height:44px;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.inp:focus{border-color:var(--accent)}
+.inp:focus-visible{border-color:var(--accent)}
+.inp::-webkit-input-placeholder{color:var(--text3)}
+.inp::placeholder{color:var(--text3)}
+textarea.inp{resize:vertical;min-height:80px;line-height:1.5}
+select.inp{
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a8a92' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
+}
+
+/* ── TAGS ────────────────────────────────────────────────── */
+.tag{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;
+  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.03em}
+.tag-g{background:var(--accent-dim);color:var(--accent)}
+.tag-y{background:var(--accent2-dim);color:var(--accent2)}
+.tag-b{background:var(--blue-dim);color:var(--blue)}
+.tag-p{background:var(--pink-dim);color:var(--pink)}
+.tag-r{background:var(--red-dim);color:var(--red)}
+
+/* ── PROGRESS ────────────────────────────────────────────── */
+.prog-track{height:3px;background:var(--s3);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent);-webkit-transition:width .4s ease;transition:width .4s ease}
+
+/* ── PROJECT CARD ────────────────────────────────────────── */
+.proj-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px 18px;margin-bottom:10px;cursor:pointer;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
+.proj-card:active{opacity:.7}
+.proj-card-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;line-height:1.3}
+.proj-card-desc{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.proj-card-meta{display:-webkit-flex;display:flex;gap:6px;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+
+/* ── RESPONSE CARD ───────────────────────────────────────── */
+.resp-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:8px;cursor:pointer}
+.resp-card:active{opacity:.7}
+.resp-card-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;margin-bottom:6px}
+.resp-avatar{width:42px;height:42px;border-radius:50%;-webkit-flex-shrink:0;flex-shrink:0;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#080809}
+.resp-name{font-weight:600;font-size:14px;margin-bottom:2px}
+.resp-meta{font-size:11px;color:var(--text2)}
+.resp-prog-label{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  font-size:11px;color:var(--text3);margin-bottom:4px;margin-top:8px}
+
+/* ── SURVEY FLOW ─────────────────────────────────────────── */
+.sf-header{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:var(--bg);
+  border-bottom:1px solid var(--border);padding:12px 18px}
+.sf-meta{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  font-size:12px;color:var(--text2);margin-bottom:8px}
+.q-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:20px 18px;margin-bottom:14px}
+.q-type-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.q-text{font-family:'Syne',sans-serif;font-size:17px;font-weight:600;line-height:1.45;margin-bottom:4px}
+.q-text-sub{font-size:13px;color:var(--text3);margin-bottom:14px;font-style:italic}
+.ans-area{
+  width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);
+  color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:16px;/* prevents iOS zoom */
+  padding:12px 14px;min-height:100px;resize:vertical;outline:none;line-height:1.6;
+  -webkit-appearance:none;appearance:none;
+}
+.ans-area:focus{border-color:var(--accent)}
+.ans-area::-webkit-input-placeholder{color:var(--text3)}
+.ans-area::placeholder{color:var(--text3)}
+
+/* ── STAR RATING ─────────────────────────────────────────── */
+.star-row{display:-webkit-flex;display:flex;gap:10px;-webkit-justify-content:center;justify-content:center;padding:12px 0}
+.star{font-size:36px;cursor:pointer;color:var(--text3);/* 44px touch area */
+  width:44px;height:44px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.star.lit{color:var(--accent2)}
+.star:active{opacity:.6}
+
+/* ── MCQ ─────────────────────────────────────────────────── */
+.mcq-opts{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:8px}
+.mcq-opt{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:14px 16px;min-height:44px;font-size:15px;cursor:pointer;text-align:left;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.mcq-opt.sel{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);font-weight:600}
+.mcq-opt:active{opacity:.7}
+
+/* ── SURVEY FIXED NAV ────────────────────────────────────── */
+.sf-nav{
+  position:fixed;bottom:0;left:50%;
+  -webkit-transform:translateX(-50%);transform:translateX(-50%);
+  width:100%;max-width:430px;
+  padding:10px 15px calc(var(--sab) + 70px);
+  background:var(--bg);border-top:1px solid var(--border);
+  display:-webkit-flex;display:flex;gap:8px;z-index:50;
+}
+/* sf-body bottom clearance = sf-nav total height (~110px) + nav bar (~56px) */
+.sf-body{padding:12px 15px calc(170px + var(--sab))}
+.back-bar{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  gap:8px;padding:14px 18px;border-bottom:1px solid var(--border);
+  cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;
+  -webkit-flex-shrink:0;flex-shrink:0;min-height:48px;}
+.back-bar:active{opacity:.6}
+
+/* ── STAT BARS ───────────────────────────────────────────── */
+.stat-bar-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;margin-bottom:9px}
+.sbl{font-size:12px;color:var(--text2);width:80px;-webkit-flex-shrink:0;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbt{-webkit-flex:1;flex:1;height:7px;background:var(--s2);border-radius:3px;overflow:hidden}
+.sbf{height:100%;border-radius:3px;background:var(--accent);-webkit-transition:width .5s ease;transition:width .5s ease}
+.sbc{font-size:11px;color:var(--text2);width:28px;text-align:right;-webkit-flex-shrink:0;flex-shrink:0}
+
+/* ── MODAL — no dvh, use % instead ──────────────────────── */
+.modal-ov{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,.82);z-index:300;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:flex-end;align-items:flex-end;
+  -webkit-justify-content:center;justify-content:center;
+  opacity:0;pointer-events:none;-webkit-transition:opacity .2s;transition:opacity .2s;
+}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal-sh{
+  background:var(--s1);border-radius:20px 20px 0 0;
+  width:100%;max-width:430px;
+  padding:20px 20px calc(var(--sab) + 24px);
+  -webkit-box-sizing:border-box;box-sizing:border-box;
+  -webkit-transform:translateY(100%);transform:translateY(100%);
+  -webkit-transition:-webkit-transform .3s ease;transition:transform .3s ease;
+  max-height:88vh;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.modal-ov.open .modal-sh{-webkit-transform:translateY(0);transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 18px}
+.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.5}
+
+/* ── CHIPS ───────────────────────────────────────────────── */
+.chip-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:10px 16px;min-height:44px;border-radius:22px;font-size:14px;font-weight:600;
+  background:var(--s2);border:1px solid var(--border);color:var(--text2);cursor:pointer;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.chip.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+.chip:active{opacity:.7}
+
+/* ── COLOR PICKER ────────────────────────────────────────── */
+.color-row{display:-webkit-flex;display:flex;gap:8px;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:14px}
+.color-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;-webkit-flex-shrink:0;flex-shrink:0}
+.color-dot.sel{border-color:var(--text);-webkit-transform:scale(1.15);transform:scale(1.15)}
+
+/* ── DIVIDER ─────────────────────────────────────────────── */
+.divl{height:1px;background:var(--border);margin:14px 0}
+
+/* ── TOAST ───────────────────────────────────────────────── */
+.toast{
+  position:fixed;
+  top:calc(var(--sat) + 72px);
+  left:50%;
+  -webkit-transform:translateX(-50%) translateY(-8px);transform:translateX(-50%) translateY(-8px);
+  background:var(--s2);border:1px solid var(--border2);border-radius:30px;
+  padding:10px 20px;font-size:14px;font-weight:500;color:var(--text);
+  z-index:999;opacity:0;-webkit-transition:.2s;transition:.2s;pointer-events:none;white-space:nowrap;
+  max-width:calc(100vw - 40px);text-align:center;
+}
+.toast.show{opacity:1;-webkit-transform:translateX(-50%) translateY(0);transform:translateX(-50%) translateY(0)}
+
+/* ── EMPTY STATE ─────────────────────────────────────────── */
+.empty{text-align:center;padding:50px 20px}
+.empty-ico{font-size:44px;margin-bottom:12px}
+.empty-t{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.empty-s{font-size:13px;color:var(--text2);margin-bottom:22px}
+
+/* ── AI BOX ──────────────────────────────────────────────── */
+.ai-box{background:var(--s2);border:1px solid var(--accent);border-radius:var(--r-sm);padding:14px;margin-top:12px}
+.ai-loading{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;color:var(--text2);font-size:13px;padding:8px 0}
+.spinner{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;
+  -webkit-animation:spin .8s linear infinite;animation:spin .8s linear infinite;-webkit-flex-shrink:0;flex-shrink:0}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── FILTER ROW ──────────────────────────────────────────── */
+.frow{display:-webkit-flex;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.fchip{-webkit-flex-shrink:0;flex-shrink:0;padding:8px 14px;min-height:36px;border-radius:20px;
+  font-size:13px;font-weight:600;background:var(--s1);border:1px solid var(--border);color:var(--text2);cursor:pointer;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.fchip.on{background:var(--accent);color:#080809;border-color:var(--accent)}
+.fchip:active{opacity:.7}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{background:-webkit-linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);
+  background:linear-gradient(135deg,var(--s1) 0%,var(--s2) 100%);
+  border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;margin-bottom:18px;
+  position:relative;overflow:hidden}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;line-height:1.25;margin-bottom:6px}
+.hero-sub{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:18px}
+
+/* ── STATS MINI ──────────────────────────────────────────── */
+.stats-mini{display:-webkit-flex;display:flex;gap:8px;margin-bottom:18px}
+.stat-mini-box{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:12px 10px;text-align:center;-webkit-flex:1;flex:1}
+.stat-mini-n{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--accent)}
+.stat-mini-l{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ── QUESTION BUILDER ────────────────────────────────────── */
+.qb-item{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:12px 14px;margin-bottom:7px;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;gap:10px}
+.qb-body{-webkit-flex:1;flex:1;min-width:0}
+.qb-q{font-size:13px;color:var(--text);line-height:1.4;margin-bottom:4px}
+.qb-meta{font-size:11px;color:var(--text3)}
+.qb-actions{display:-webkit-flex;display:flex;gap:4px;-webkit-flex-shrink:0;flex-shrink:0}
+.ib{background:none;border:none;color:var(--text3);font-size:16px;cursor:pointer;
+  min-width:36px;min-height:36px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.ib:active{opacity:.5}
+
+/* ── EXPORT SECTION ──────────────────────────────────────── */
+.export-section{background:var(--s2);border:1px solid var(--border2);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.export-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.export-sub{font-size:12px;color:var(--text2);margin-bottom:14px}
+
+/* ── DETAIL ANSWER BLOCK ─────────────────────────────────── */
+.dq{margin-bottom:16px}
+.dq-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.dq-q{font-size:13px;color:var(--text2);margin-bottom:6px;line-height:1.4}
+.dq-a{font-size:14px;color:var(--text);background:var(--s2);padding:12px 14px;border-radius:var(--r-sm);border-left:2px solid var(--accent);line-height:1.55}
+.dq-a.empty{color:var(--text3);font-style:italic;border-left-color:var(--border2)}
+.dq-a textarea{background:transparent;border:none;outline:none;color:var(--text);
+  font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;width:100%;resize:vertical;min-height:50px;
+  -webkit-appearance:none;appearance:none;}
+
+/* ── POCO X3 PRO RESPONSIVE (6.67" · 1080x2400 · 20:9 · Android) ── */
+html,body{width:100%;overflow-x:hidden}
+/* Android Chrome'da bottom bar yok, nav daha az boşluk ister */
+:root{--sab:0px}
+#app{max-width:460px;width:100%;margin:0 auto}
+/* Modal içerik garantisi */
+.modal-sh > *{margin-left:0;margin-right:0}
+.modal-sh{
+  -webkit-box-sizing:border-box!important;
+  box-sizing:border-box!important;
+  max-width:460px;
+}
+
+/* Poco X3 Pro geniş ekran — rahat padding ve büyük fontlar */
+.pad{padding:18px 22px calc(80px + var(--sab))}
+.sf-body{padding:16px 22px calc(160px + var(--sab))}
+.sf-nav{
+  position:fixed;bottom:0;left:50%;
+  -webkit-transform:translateX(-50%);transform:translateX(-50%);
+  width:100%;max-width:460px;
+  /* Android'de gesture bar için ekstra boşluk */
+  padding:10px 18px calc(var(--sab) + 16px);
+  background:var(--bg);border-top:1px solid var(--border);
+  display:-webkit-flex;display:flex;gap:10px;z-index:50;
+}
+
+/* Nav ikonları — büyük ekranda daha büyük ve rahat */
+.nv{min-width:60px;padding:4px 12px}
+.nv .ni{font-size:24px}
+.nv .nl{font-size:11px}
+
+/* Butonlar — büyük parmaklar için rahat dokunma alanı */
+.btn{font-size:16px;padding:14px 20px;min-height:48px;border-radius:14px}
+.btn-sm{padding:10px 14px;font-size:13px;min-height:40px}
+
+/* Input alanları */
+.inp{font-size:16px;padding:13px 15px;min-height:48px}
+
+/* Kartlar — geniş ekranda daha havadar */
+.card{padding:18px 20px;border-radius:16px}
+.q-card{padding:18px 20px;border-radius:16px}
+.q-text{font-size:17px;line-height:1.5}
+
+/* Başlıklar */
+.sec-title{font-size:23px}
+.sec-sub{font-size:14px}
+
+/* Stats mini kutular */
+.stat-mini-n{font-size:24px}
+.stats-mini{gap:10px}
+.stat-mini-box{padding:14px 16px;border-radius:14px}
+
+/* MCQ seçenekler — büyük dokunma alanı */
+.mcq-opt{font-size:15px;padding:13px 16px;min-height:48px;border-radius:12px}
+
+/* Hero bölümü */
+.hero{padding:20px 20px;margin-bottom:18px;border-radius:18px}
+.hero-title{font-size:26px;line-height:1.3}
+.hero-sub{font-size:14px;margin-bottom:18px}
+
+/* Rating yıldızlar */
+.star{font-size:28px}
+
+/* Android scroll — momentum scrolling */
+.screen{-webkit-overflow-scrolling:touch;overflow-y:auto}
+
+/* Poco'da safe area genelde 0 ama gesture mod için */
+@media screen and (max-width:390px){
+  .pad{padding:16px 18px calc(76px + var(--sab))}
+  .nv{min-width:52px;padding:3px 8px}
+  .nv .ni{font-size:21px}
+  .nv .nl{font-size:10px}
+}
+/* Landscape mod için */
+@media screen and (orientation:landscape){
+  .sf-nav{padding:6px 18px 8px}
+  .pad{padding:12px 22px calc(64px + var(--sab))}
+}
+
+
+.screen::-webkit-scrollbar{width:0;display:none}
+.modal-sh::-webkit-scrollbar{width:0;display:none}
+
+/* ── ANIMATION ───────────────────────────────────────────── */
+@-webkit-keyframes fadeUp{from{opacity:0;-webkit-transform:translateY(10px)}to{opacity:1;-webkit-transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fu{-webkit-animation:fadeUp .22s ease forwards;animation:fadeUp .22s ease forwards}
+
+/* ── GENDER CHIPS ────────────────────────────────────────── */
+.gender-chip{-webkit-flex:1;flex:1;padding:12px 8px;min-height:44px;text-align:center;
+  border-radius:var(--r-sm);border:1px solid var(--border);background:var(--s2);
+  color:var(--text2);cursor:pointer;font-size:14px;font-weight:600;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.gender-chip.sel{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.gender-chip:active{opacity:.7}
+
+/* ── QR ──────────────────────────────────────────────────── */
+#qr-wrap{text-align:center;padding:10px 0 16px}
+#qr-wrap canvas,#qr-wrap img{border-radius:8px;max-width:200px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="topbar-logo">field<span>work</span></div>
+    <div id="projects-back-btn" style="display:none">
+      <div class="icon-pill" onclick="goProjects()">← Projeler</div>
+    </div>
+  </div>
+
+  <div class="screen" id="sc-home"></div>
+  <div class="screen" id="sc-history"></div>
+  <div class="screen" id="sc-stats"></div>
+  <div class="screen" id="sc-projects"></div>
+  <div class="screen" id="sc-survey"></div>
+  <div class="screen" id="sc-detail"></div>
+  <div class="screen" id="sc-settings"></div>
+
+  <nav class="nav" id="main-nav">
+    <div class="nv on" id="nv-home" onclick="go('home')"><span class="ni">🏠</span><span class="nl" id="nl-home">Ana Sayfa</span></div>
+    <div class="nv" id="nv-projects" onclick="go('projects')"><span class="ni">📁</span><span class="nl" id="nl-projects">Projeler</span></div>
+    <div class="nv" id="nv-stats" onclick="go('stats')"><span class="ni">📊</span><span class="nl" id="nl-stats">İstatistik</span></div>
+    <div class="nv" id="nv-history" onclick="go('history')"><span class="ni">📋</span><span class="nl" id="nl-history">Cevaplar</span></div>
+    <div class="nv" id="nv-settings" onclick="go('settings')"><span class="ni">⚙️</span><span class="nl" id="nl-settings">Ayarlar</span></div>
+  </nav>
+
+  <!-- MODALS -->
+  <div class="modal-ov" id="m-home-start" onclick="cm('home-start')"><div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;"><div class="modal-handle"></div><div class="modal-title">&#9654; Anket Ba&#351;lat</div><div class="modal-sub">Hangi proje i&#231;in anket yapacaks&#305;n?</div><div id="m-home-start-list"></div><button class="btn btn-g" onclick="cm('home-start')" style="margin-top:4px">&#304;ptal</button></div></div>
+  <div class="modal-ov" id="m-project" onclick="cm('project')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="m-proj-title">Yeni Proje</div>
+      <div class="modal-sub">Araştırma konunuzu tanımlayın</div>
+      <div class="ig"><label class="il">Emoji</label>
+        <input class="inp" id="pf-emoji" maxlength="2" placeholder="📋" style="width:64px;text-align:center"></div>
+      <div class="ig"><label class="il">Proje Adı</label>
+        <input class="inp" id="pf-name" placeholder="Örn: Fethiye Sokak Röportajları" autocomplete="off"></div>
+      <div class="ig"><label class="il">Açıklama (isteğe bağlı)</label>
+        <textarea class="inp" id="pf-desc" placeholder="Bu araştırmanın amacı..."></textarea></div>
+      <div class="ig"><label class="il">Renk</label><div class="color-row" id="color-picker"></div></div>
+      <div class="ig"><label class="il">Yapı</label>
+        <select class="inp" id="pf-structure">
+          <option value="flat">Düz (Konu → Sorular)</option>
+          <option value="cats">Kategorili (Konu → Kategoriler → Sorular)</option>
+        </select></div>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn btn-g" onclick="cm('project')">Vazgeç</button>
+        <button class="btn btn-p" onclick="saveProject()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-ov" id="m-question" onclick="cm('question')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="m-q-title">Soru Ekle</div>
+      <div class="ig"><label class="il">Soru Metni</label>
+        <textarea class="inp" id="qf-text" rows="2" placeholder="Sorunuzu yazın..."></textarea></div>
+      <div class="ig"><label class="il">Alt Metin (isteğe bağlı)</label>
+        <input class="inp" id="qf-sub" placeholder="Açıklama veya İngilizce çeviri..." autocomplete="off"></div>
+      <div class="ig"><label class="il">Cevap Tipi</label>
+        <select class="inp" id="qf-type" onchange="onQTypeChange()">
+          <option value="text">Yazılı Cevap</option>
+          <option value="rating">Puanlama (1-5 yıldız)</option>
+          <option value="mcq">Çoktan Seçmeli</option>
+        </select></div>
+      <div id="qf-mcq-area" style="display:none">
+        <label class="il">Seçenekler (her satıra bir seçenek)</label>
+        <textarea class="inp" id="qf-options" rows="4" placeholder="Seçenek A&#10;Seçenek B&#10;Seçenek C"></textarea></div>
+      <div class="ig" id="qf-cat-area" style="display:none"><label class="il">Kategori</label>
+        <select class="inp" id="qf-cat"></select></div>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn btn-g" onclick="cm('question')">Vazgeç</button>
+        <button class="btn btn-p" onclick="saveQuestion()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-ov" id="m-cat" onclick="cm('cat')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="m-cat-title">Kategori Ekle</div>
+      <div class="ig"><label class="il">Kategori Adı</label>
+        <input class="inp" id="cf-name" placeholder="Örn: Psikoloji" autocomplete="off"></div>
+      <div class="ig"><label class="il">Renk</label><div class="color-row" id="cat-color-picker"></div></div>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn btn-g" onclick="cm('cat')">Vazgeç</button>
+        <button class="btn btn-p" onclick="saveCat()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-ov" id="m-start" onclick="cm('start')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="m-start-title">Anket Başlat</div>
+      <div class="modal-sub" id="m-start-sub"></div>
+      <div class="ig"><label class="il">Mod</label>
+        <div class="chip-row">
+          <div class="chip on" id="mode-fast" onclick="selectMode('fast')">⚡ Hızlı (Tümü)</div>
+          <div class="chip" id="mode-custom" onclick="selectMode('custom')">🎯 Özel (Soru Seç)</div>
+        </div></div>
+      <div id="custom-q-selector" style="display:none">
+        <label class="il" style="display:block;margin-bottom:8px">Sorular</label>
+        <div id="custom-q-list"></div>
+      </div>
+      <div class="ig">
+        <label class="il">👥 Kaç Kişiyle?</label>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+          <button onclick="changePersonCount(-1)" style="width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">−</button>
+          <div id="person-count-display" style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--accent);min-width:32px;text-align:center">1</div>
+          <button onclick="changePersonCount(1)" style="width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">+</button>
+        </div>
+        <div id="person-labels-area"></div>
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-g" onclick="cm('start')">İptal</button>
+        <button class="btn btn-p" onclick="launchSurvey()">Başlat →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-ov" id="m-delete" onclick="cm('delete')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="m-del-title">Emin misiniz?</div>
+      <div class="modal-sub" id="m-del-sub">Bu işlem geri alınamaz.</div>
+      <div class="btn-row">
+        <button class="btn btn-g" onclick="cm('delete')">Vazgeç</button>
+        <button class="btn btn-d" id="del-confirm-btn">Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-ov" id="m-export" onclick="cm('export')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Export & Paylaş</div>
+      <div id="export-modal-content"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- IMPORT OLD DATA MODAL -->
+  <div class="modal-ov" id="m-import" onclick="cm('import')">
+    <div class="modal-sh" onclick="event.stopPropagation()" style="padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 24px) !important;">
+      <div class="modal-handle"></div>
+      <div class="modal-title">📥 Eski Veriyi Aktar</div>
+      <div class="modal-sub">Felsefi Anket uygulamasından indirdiğin JSON dosyasını seç.</div>
+      <div style="background:var(--accent-dim);border:1px solid var(--accent);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.6;color:var(--accent)">
+        ℹ️ Çoklu kişili anketler her kişi için ayrı kayıt oluşturur.
+      </div>
+      <div class="ig">
+        <label class="il">Import Modu</label>
+        <div class="chip-row">
+          <div class="chip on" id="import-mode-add" onclick="this.className='chip on';document.getElementById('import-mode-fresh').className='chip'">➕ Ekle</div>
+          <div class="chip" id="import-mode-fresh" onclick="this.className='chip on';document.getElementById('import-mode-add').className='chip'">🔄 Temizle & Yeniden Aktar</div>
+        </div>
+      </div>
+      <input type="file" id="old-import-input" accept=".json" style="display:none" onchange="processOldImport(event)">
+      <button class="btn btn-p" onclick="document.getElementById('old-import-input').click()">📂 JSON Dosyası Seç</button>
+      <div id="import-status" style="margin-top:12px;font-size:13px;color:var(--text2);line-height:1.6"></div>
+      <button class="btn btn-g" style="margin-top:10px" onclick="cm('import')">Kapat</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+
+<script>
+// ================================================================
+// SAFE HELPERS
+// ================================================================
+function esc(str){ // prevent XSS in innerHTML interpolation
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function safeId(id){ return String(id||'').replace(/[^a-zA-Z0-9_-]/g,'') }
+
+function safeCopy(text){
+  // navigator.clipboard requires HTTPS — fallback for HTTP
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>showToast('✓ Kopyalandı')).catch(()=>fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.cssText='position:fixed;top:-999px;left:-999px;opacity:0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');showToast('✓ Kopyalandı')}catch(e){showToast('Kopyalanamadı')}
+  document.body.removeChild(ta);
+}
+
+// ================================================================
+// DATA
+// ================================================================
+let db;
+try{ db = JSON.parse(localStorage.getItem('fw_db')||'null') || {projects:[],responses:[]} }
+catch(e){ db = {projects:[],responses:[]} }
+
+function save(){
+  try{ localStorage.setItem('fw_db',JSON.stringify(db)) }
+  catch(e){ showToast('⚠️ Depolama hatası') }
+}
+
+const COLORS=['#6ee7b7','#fbbf24','#60a5fa','#f472b6','#a78bfa','#fb923c','#34d399','#f87171','#38bdf8','#e879f9'];
+const QTL={text:'Yazılı',rating:'Puanlama',mcq:'Çoktan Seçmeli'};
+
+let activeScreen='home';
+let activeProjId=null;
+let surveyState=null;
+let editProjId=null;
+let editQId=null;
+let editCatId=null;
+let pendingDelCb=null;
+let selMode='fast';
+let selCustomQs=new Set();
+let editProjColor=COLORS[0];
+let editCatColor=COLORS[0];
+
+// ================================================================
+// LANGUAGE SYSTEM
+// ================================================================
+var appLang;
+try{appLang=localStorage.getItem('fw_lang')||'tr'}catch(e){appLang='tr'}
+
+function T(tr,en){return appLang==='en'?en:tr}
+
+function setLang(l){
+  appLang=l;
+  try{localStorage.setItem('fw_lang',l)}catch(e){}
+  // Update nav labels
+  var navLabels={
+    'nl-home':T('Ana Sayfa','Home'),
+    'nl-history':T('Cevaplar','Responses'),
+    'nl-stats':T('İstatistik','Stats'),
+    'nl-projects':T('Projeler','Projects'),
+    'nl-settings':T('Ayarlar','Settings'),
+  };
+  Object.keys(navLabels).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.textContent=navLabels[id];
+  });
+  renderScreen(activeScreen);
+  renderSettings();
+}
+
+// ================================================================
+// THEME SYSTEM
+// ================================================================
+var ACCENT_THEMES=[
+  {id:'ac-green',  label:'Yeşil',  color:'#6ee7b7'},
+  {id:'ac-amber',  label:'Amber',  color:'#fbbf24'},
+  {id:'ac-blue',   label:'Mavi',   color:'#60a5fa'},
+  {id:'ac-pink',   label:'Pembe',  color:'#f472b6'},
+  {id:'ac-violet', label:'Mor',    color:'#a78bfa'},
+  {id:'ac-orange', label:'Turuncu',color:'#fb923c'},
+  {id:'ac-red',    label:'Kırmızı',color:'#f87171'},
+  {id:'ac-teal',   label:'Teal',   color:'#2dd4bf'},
+];
+var themeSettings;
+try{themeSettings=JSON.parse(localStorage.getItem('fw_theme')||'null')||{mode:'system',accent:'ac-green'}}
+catch(e){themeSettings={mode:'system',accent:'ac-green'}}
+var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)');
+function applyTheme(){
+  var isDark;
+  if(themeSettings.mode==='dark') isDark=true;
+  else if(themeSettings.mode==='light') isDark=false;
+  else isDark=mq?mq.matches:true;
+  var b=document.body;
+  b.classList.toggle('light',!isDark);
+  ACCENT_THEMES.forEach(function(t){b.classList.remove(t.id)});
+  b.classList.add(themeSettings.accent||'ac-green');
+  var tc=document.querySelector('meta[name="theme-color"]');
+  if(tc) tc.content=isDark?'#080809':'#f4f4f5';
+  try{localStorage.setItem('fw_theme',JSON.stringify(themeSettings))}catch(e){}
+}
+if(mq&&mq.addEventListener){mq.addEventListener('change',function(){if(themeSettings.mode==='system')applyTheme();})}
+else if(mq&&mq.addListener){mq.addListener(function(){if(themeSettings.mode==='system')applyTheme();})}
+applyTheme();
+
+function setAccent(id){themeSettings.accent=id;applyTheme();renderSettings();}
+function setMode(m){themeSettings.mode=m;applyTheme();renderSettings();}
+function hexToRgb(hex){
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return r+','+g+','+b;
+}
+
+function renderSettings(){
+  var currentAccent=themeSettings.accent||'ac-green';
+  var currentMode=themeSettings.mode||'system';
+  var modeRows=[
+    {id:'system',label:T('Sisteme Göre','Auto'),icon:'📱',sub:T('Cihazın temasını takip eder','Follows device theme')},
+    {id:'dark',  label:T('Koyu','Dark'),       icon:'🌙',sub:T('Her zaman koyu tema','Always dark')},
+    {id:'light', label:T('Açık','Light'),      icon:'☀️', sub:T('Her zaman açık tema','Always light')},
+  ];
+  var accentGrid=ACCENT_THEMES.map(function(t){
+    var sel=currentAccent===t.id;
+    return '<div onclick="setAccent(\''+t.id+'\')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:10px 4px;border-radius:12px;border:2px solid '+(sel?t.color:'var(--border)')+';background:'+(sel?'rgba('+hexToRgb(t.color)+',0.12)':'var(--s2)')+';">'
+      +'<div style="width:26px;height:26px;border-radius:50%;background:'+t.color+'"></div>'
+      +'<div style="font-size:10px;font-weight:600;color:'+(sel?t.color:'var(--text2)')+'">'+t.label+'</div>'
+      +'</div>';
+  }).join('');
+  var modeHTML=modeRows.map(function(m){
+    var sel=currentMode===m.id;
+    return '<div onclick="setMode(\''+m.id+'\')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-sm);border:2px solid '+(sel?'var(--accent)':'var(--border)')+';background:'+(sel?'var(--accent-dim)':'var(--s2)')+';cursor:pointer;margin-bottom:8px;min-height:60px;">'
+      +'<span style="font-size:22px">'+m.icon+'</span>'
+      +'<div style="flex:1"><div style="font-weight:600;font-size:14px;color:'+(sel?'var(--accent)':'var(--text)')+'">'+m.label+'</div>'
+      +'<div style="font-size:12px;color:var(--text2)">'+m.sub+'</div></div>'
+      +(sel?'<span style="color:var(--accent);font-size:16px">✓</span>':'')
+      +'</div>';
+  }).join('');
+
+  // Language section
+  var langHTML=['tr','en'].map(function(l){
+    var sel=appLang===l;
+    var labels={tr:'🇹🇷 Türkçe',en:'🇬🇧 English'};
+    return '<div onclick="setLang(\''+l+'\')" style="flex:1;padding:12px;text-align:center;border-radius:var(--r-sm);border:2px solid '+(sel?'var(--accent)':'var(--border)')+';background:'+(sel?'var(--accent-dim)':'var(--s2)')+';cursor:pointer;font-weight:600;font-size:14px;color:'+(sel?'var(--accent)':'var(--text2)')+'">'+labels[l]+'</div>';
+  }).join('');
+
+  document.getElementById('sc-settings').innerHTML='<div class="pad">'
+    +'<div class="sec-title">'+T('Ayarlar','Settings')+'</div>'
+    +'<div class="sec-sub">'+T('Görünümü kişiselleştir','Customize appearance')+'</div>'
+
+    // Lang
+    +'<div class="card" style="margin-bottom:14px">'
+    +'<div style="font-weight:700;font-size:15px;margin-bottom:12px">🌐 '+T('Uygulama Dili','App Language')+'</div>'
+    +'<div style="display:flex;gap:10px">'+langHTML+'</div>'
+    +'</div>'
+
+    // Accent
+    +'<div class="card" style="margin-bottom:14px">'
+    +'<div style="font-weight:700;font-size:15px;margin-bottom:14px">🎨 '+T('Vurgu Rengi','Accent Color')+'</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+accentGrid+'</div>'
+    +'</div>'
+
+    // Theme mode
+    +'<div class="card" style="margin-bottom:14px">'
+    +'<div style="font-weight:700;font-size:15px;margin-bottom:14px">🌓 '+T('Tema Modu','Theme Mode')+'</div>'
+    +modeHTML
+    +'</div>'
+
+    // Preview
+    +'<div class="card" style="margin-bottom:14px">'
+    +'<div style="font-weight:700;font-size:15px;margin-bottom:12px">👁 '+T('Önizleme','Preview')+'</div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
+    +'<span class="tag tag-g">Tag</span><span class="tag tag-b">Tag</span><span class="tag tag-y">Tag</span>'
+    +'</div>'
+    +'<div class="prog-track"><div class="prog-fill" style="width:70%"></div></div>'
+    +'<div style="display:flex;gap:8px;margin-top:12px">'
+    +'<button class="btn btn-p btn-sm" style="flex:1">'+T('Birincil','Primary')+'</button>'
+    +'<button class="btn btn-s btn-sm" style="flex:1">'+T('İkincil','Secondary')+'</button>'
+    +'</div></div>'
+
+    +'<div class="divl"></div>'
+    +'<div style="font-size:11px;color:var(--text3);text-align:center;line-height:1.8">'
+    +'fieldwork v2<br>'+T('Tüm veriler bu cihazda saklanır','All data stored on this device')
+    +'</div></div>';
+}
+
+// ================================================================
+// NAV
+// ================================================================
+function go(screen){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nv').forEach(n=>n.classList.remove('on'));
+  var el=document.getElementById('sc-'+screen);
+  if(!el) return;
+  el.classList.add('active');
+  el.classList.add('fu');
+  setTimeout(function(){el.classList.remove('fu')},300);
+  var nv=document.getElementById('nv-'+screen);
+  if(nv) nv.classList.add('on');
+  document.getElementById('main-nav').style.display='flex';
+  activeScreen=screen;
+  renderScreen(screen);
+}
+
+function renderScreen(s){
+  if(s==='home') renderHome();
+  else if(s==='history') renderHistory();
+  else if(s==='stats') renderStats();
+  else if(s==='projects') renderProjects();
+  else if(s==='settings') renderSettings();
+}
+
+function goProjects(){
+  activeProjId=null;
+  document.getElementById('projects-back-btn').style.display='none';
+  go('projects');
+}
+
+function openProject(id){
+  activeProjId=safeId(id);
+  document.getElementById('projects-back-btn').style.display='block';
+  go('projects');
+}
+
+// ================================================================
+// HOME
+// ================================================================
+var homeShownCount=3;
+function renderHome(){
+  var total=db.responses.length;
+  var todayStr=new Date().toDateString();
+  var today=db.responses.filter(function(r){return new Date(r.date).toDateString()===todayStr}).length;
+  var allRecent=db.responses.slice().reverse();
+  var shown=allRecent.slice(0,homeShownCount);
+  var recentHtml=shown.map(function(r){return respCardHTML(r)}).join('');
+  var remaining=allRecent.length-homeShownCount;
+  var moreBtn=remaining>0
+    ?'<button class="btn btn-g" style="margin-top:6px" onclick="homeShownCount+=5;renderHome()">'+T('5 Tane Daha Göster','Show 5 More')+' ('+remaining+' '+T('kaldı','left')+')</button>'
+    :(homeShownCount>3?'<button class="btn btn-g" style="margin-top:6px" onclick="homeShownCount=3;renderHome()">'+T('Daha Az Göster','Show Less')+'</button>':'');
+  var acceptedCount=db.responses.filter(function(r){return r.step==='done'&&!(r.profile&&(r.profile.note||'').includes('(Reddetti)'))}).length;
+  var rejectedCount=db.responses.filter(function(r){return r.profile&&(r.profile.note||'').includes('(Reddetti)')}).length;
+  document.getElementById('sc-home').innerHTML='<div class="pad">'
+    +'<button class="btn btn-p" style="margin-bottom:14px" onclick="openHomeStartModal()">▶ '+T('Anket Başlat','Start Survey')+'</button>'
+    +'<div class="stats-mini" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px">'
+    +'<div class="stat-mini-box"><div class="stat-mini-n">'+db.projects.length+'</div><div class="stat-mini-l">'+T('Proje','Projects')+'</div></div>'
+    +'<div class="stat-mini-box"><div class="stat-mini-n">'+total+'</div><div class="stat-mini-l">'+T('Toplam Anket','Total Surveys')+'</div></div>'
+    +'<div class="stat-mini-box" style="background:var(--accent-dim);border-color:var(--accent)"><div class="stat-mini-n" style="color:var(--accent)">'+acceptedCount+'</div><div class="stat-mini-l">'+T('Kabul','Accepted')+'</div></div>'
+    +'<div class="stat-mini-box" style="background:var(--red-dim);border-color:rgba(248,113,113,.3)"><div class="stat-mini-n" style="color:var(--red)">'+rejectedCount+'</div><div class="stat-mini-l">'+T('Red','Rejected')+'</div></div>'
+    +'</div>'
+    +(total>0?'<div class="sec-title" style="margin-bottom:10px">'+T('Son Anketler','Recent Surveys')+'</div>'+recentHtml+moreBtn:'')
+    +'<div class="divl"></div>'
+    +'<button class="btn btn-g" onclick="openM(\'import\')" style="margin-top:4px">📥 '+T('Eski Uygulamadan Veri Aktar','Import from Old App')+'</button>'
+    +'</div>';
+}
+
+function openHomeStartModal(){
+  if(db.projects.length===0){showToast(T('Önce proje oluşturun','Create a project first'));go('projects');return;}
+  var listHtml=db.projects.map(function(p){
+    return '<div onclick="openStartSurveyModal(\''+safeId(p.id)+'\');cm(\'home-start\')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:8px;cursor:pointer;min-height:52px">'
+      +'<span style="font-size:22px">'+esc(p.emoji||'📋')+'</span>'
+      +'<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">'+esc(p.name)+'</div>'
+      +(p.desc?'<div style="font-size:12px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.desc)+'</div>':'')
+      +'</div>'
+      +'<span style="color:var(--accent);font-size:18px">→</span>'
+      +'</div>';
+  }).join('');
+  document.getElementById('m-home-start-list').innerHTML=listHtml;
+  openM('home-start');
+}
+
+function respCardHTML(r){
+  var proj=db.projects.find(function(p){return p.id===r.projectId});
+  if(!proj) return '';
+  var ans=Object.values(r.answers||{}).filter(function(a){return a!==null&&a!==undefined&&String(a).trim()}).length;
+  var total=r.qIds?r.qIds.length:(proj.questions?proj.questions.length:0);
+  var pct=total?Math.round(ans/total*100):0;
+  var dateStr=new Date(r.date).toLocaleDateString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  var init=(r.profile&&r.profile.note?r.profile.note:'?').charAt(0).toUpperCase();
+  var note=esc(r.profile&&r.profile.note?r.profile.note:'İsimsiz');
+  var nat=esc(r.profile&&r.profile.nationality?r.profile.nationality:'');
+  var groupTag=r.groupId?'<span style="font-size:10px;background:var(--blue-dim);color:var(--blue);border-radius:10px;padding:2px 7px;font-weight:600">👥 Grup</span>':'';
+  return '<div class="resp-card" onclick="openRespDetail(\''+safeId(r.id)+'\')">'
+    +'<div class="resp-card-top">'
+    +'<div class="resp-avatar" style="background:var(--accent)">'+init+'</div>'
+    +'<div style="flex:1;min-width:0">'
+    +'<div class="resp-name">'+note+(r.profile&&r.profile.age?' · '+esc(r.profile.age)+' yaş':'')+'</div>'
+    +'<div class="resp-meta">'+esc(proj.emoji||'📋')+' '+esc(proj.name)+' · '+dateStr+(nat?' · '+nat:'')+' '+groupTag+'</div>'
+    +'</div></div>'
+    +'<div class="resp-prog-label"><span>'+ans+'/'+total+' cevap</span><span>'+pct+'%</span></div>'
+    +'<div class="prog-track"><div class="prog-fill" style="width:'+pct+'%"></div></div>'
+    +'</div>';
+}
+
+// ================================================================
+// PROJECTS
+// ================================================================
+function renderProjects(){
+  var el=document.getElementById('sc-projects');
+  if(activeProjId){renderProjectDetail(el);return;}
+  var html=db.projects.length===0
+    ?'<div class="empty"><div class="empty-ico">📁</div><div class="empty-t">Henüz proje yok</div><div class="empty-s">İlk araştırma projenizi oluşturun</div></div>'
+    :db.projects.map(function(p){
+      var rc=db.responses.filter(function(r){return r.projectId===p.id}).length;
+      var qc=p.questions?p.questions.length:0;
+      var pid=safeId(p.id);
+      return '<div class="proj-card" onclick="openProject(\''+pid+'\')">'
+        +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px">'
+        +'<div class="proj-card-title">'+esc(p.emoji||'📋')+' '+esc(p.name)+'</div>'
+        +'<div style="display:flex;gap:6px;flex-shrink:0">'
+        +'<button class="btn btn-s btn-sm" style="width:auto;padding:0 12px" onclick="event.stopPropagation();editProject(\''+pid+'\')">✏️</button>'
+        +'<button class="btn btn-s btn-sm" style="width:auto;padding:0 12px" onclick="event.stopPropagation();confirmDelete(function(){deleteProject(\''+pid+'\')})">🗑️</button>'
+        +'</div></div>'
+        +(p.desc?'<div class="proj-card-desc">'+esc(p.desc)+'</div>':'')
+        +'<div class="proj-card-meta">'
+        +'<span class="tag tag-g">'+qc+' soru</span>'
+        +'<span class="tag tag-b">'+rc+' cevap</span>'
+        +'<span class="tag tag-y">'+(p.structure==='cats'?'Kategorili':'Düz')+'</span>'
+        +'</div></div>';
+    }).join('');
+  el.innerHTML='<div class="pad">'
+    +'<div class="sec-title">Projeler</div>'
+    +'<div class="sec-sub">Her proje bağımsız bir araştırma konusu</div>'
+    +'<button class="btn btn-p" style="margin-bottom:16px" onclick="omProject(null)">+ Yeni Proje</button>'
+    +html+'</div>';
+}
+
+function renderProjectDetail(el){
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj){el.innerHTML='';return;}
+  var rc=db.responses.filter(function(r){return r.projectId===proj.id}).length;
+  var qc=proj.questions?proj.questions.length:0;
+  var clr='var(--accent)';
+  var pid=safeId(proj.id);
+
+  var qSection='';
+  if(proj.structure==='cats'){
+    var cats=proj.categories||[];
+    var catHtml=cats.map(function(cat){
+      var cqs=(proj.questions||[]).filter(function(q){return q.catId===cat.id});
+      var cid=safeId(cat.id);
+      return '<div style="margin-bottom:16px">'
+        +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">'
+        +'<div style="font-size:11px;font-weight:700;color:'+(cat.color||clr)+';letter-spacing:.07em;text-transform:uppercase">'+esc(cat.name)+'</div>'
+        +'<div style="display:flex;gap:4px">'
+        +'<button class="ib" onclick="editCat(\''+cid+'\')">✏️</button>'
+        +'<button class="ib" onclick="confirmDelete(function(){deleteCat(\''+cid+'\')})">🗑️</button>'
+        +'</div></div>'
+        +cqs.map(function(q){return qbItemHTML(q,proj,cat)}).join('')
+        +'<button class="btn btn-g btn-sm" style="margin-top:6px" onclick="omQuestion(\''+cid+'\')">+ Soru Ekle</button>'
+        +'</div>';
+    }).join('');
+    var uncat=(proj.questions||[]).filter(function(q){return !cats.find(function(c){return c.id===q.catId})});
+    var uncatHtml=uncat.length
+      ?'<div style="margin-bottom:14px"><div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px">Kategorisiz</div>'
+        +uncat.map(function(q){return qbItemHTML(q,proj,null)}).join('')+'</div>'
+      :'';
+    qSection=catHtml+uncatHtml;
+  } else {
+    qSection=(proj.questions||[]).map(function(q){return qbItemHTML(q,proj,null)}).join('');
+  }
+
+  el.innerHTML='<div class="pad">'
+    +'<div class="card" style="border-left:3px solid '+clr+';margin-bottom:16px">'
+    +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
+    +'<span style="font-size:28px">'+esc(proj.emoji||'📋')+'</span>'
+    +'<div><div style="font-family:\'Syne\',sans-serif;font-size:18px;font-weight:700">'+esc(proj.name)+'</div>'
+    +(proj.desc?'<div style="font-size:12px;color:var(--text2)">'+esc(proj.desc)+'</div>':'')
+    +'</div></div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'
+    +'<span class="tag tag-g">'+qc+' soru</span>'
+    +'<span class="tag tag-b">'+rc+' cevap</span>'
+    +'<span class="tag tag-y">'+(proj.structure==='cats'?'Kategorili':'Düz')+'</span>'
+    +'</div>'
+    +'<div class="btn-row" style="flex-wrap:wrap;gap:6px">'
+    +'<button class="btn btn-p btn-sm" style="min-width:130px" onclick="openStartSurveyModal(\''+pid+'\')">🎙️ Anket Başlat</button>'
+    
+    +'<button class="btn btn-s btn-sm" onclick="openExportModal(\''+pid+'\',\'proj\')">📤 Export</button>'
+    +'</div></div>'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+    +'<div style="font-family:\'Syne\',sans-serif;font-size:16px;font-weight:700">Sorular</div>'
+    +'<div style="display:flex;gap:7px">'
+    +(proj.structure==='cats'?'<button class="btn btn-s btn-sm" onclick="omCat()">+ Kategori</button>':'')
+    +'<button class="btn btn-p btn-sm" onclick="omQuestion(null)">+ Soru</button>'
+    +'</div></div>'
+    +(qc===0?'<div class="empty" style="padding:24px 0"><div class="empty-ico">❓</div><div class="empty-t">Soru yok</div><div class="empty-s">İlk soruyu ekleyin</div></div>':'')
+    +qSection+'</div>';
+}
+
+function qbItemHTML(q,proj,cat){
+  var clr=cat&&cat.color?cat.color:'var(--accent)';
+  var qid=safeId(q.id);
+  return '<div class="qb-item">'
+    +'<div class="qb-body"><div class="qb-q">'+esc(q.text)+'</div>'
+    +(q.subtext?'<div class="qb-meta" style="font-style:italic">'+esc(q.subtext)+'</div>':'')
+    +'<div class="qb-meta" style="margin-top:3px"><span style="color:'+clr+'">'+(QTL[q.type]||'Yazılı')+'</span>'+(cat?' · '+esc(cat.name):'')+'</div>'
+    +'</div>'
+    +'<div class="qb-actions">'
+    +'<button class="ib" onclick="editQuestion(\''+qid+'\')">✏️</button>'
+    +'<button class="ib" onclick="confirmDelete(function(){deleteQuestion(\''+qid+'\')})">🗑️</button>'
+    +'</div></div>';
+}
+
+// ================================================================
+// PROJECT CRUD
+// ================================================================
+function omProject(id){
+  editProjId=id||null;
+  editProjColor=COLORS[0];
+  var proj=id?db.projects.find(function(p){return p.id===id}):null;
+  document.getElementById('m-proj-title').textContent=proj?'Projeyi Düzenle':'Yeni Proje';
+  document.getElementById('pf-emoji').value=proj?(proj.emoji||''):'';
+  document.getElementById('pf-name').value=proj?(proj.name||''):'';
+  document.getElementById('pf-desc').value=proj?(proj.desc||''):'';
+  document.getElementById('pf-structure').value=proj?(proj.structure||'flat'):'flat';
+  if(proj) editProjColor=proj.color||COLORS[0];
+  buildColorPicker('color-picker',editProjColor,function(c){editProjColor=c});
+  openM('project');
+}
+function editProject(id){omProject(id)}
+
+function saveProject(){
+  var name=document.getElementById('pf-name').value.trim();
+  if(!name){showToast('Proje adı gerekli');return;}
+  var data={name:name,emoji:document.getElementById('pf-emoji').value.trim()||'📋',
+    desc:document.getElementById('pf-desc').value.trim(),
+    color:editProjColor,structure:document.getElementById('pf-structure').value};
+  if(editProjId){
+    var idx=db.projects.findIndex(function(p){return p.id===editProjId});
+    if(idx>-1) db.projects[idx]=Object.assign({},db.projects[idx],data);
+  } else {
+    db.projects.push(Object.assign({id:'p_'+Date.now(),questions:[],categories:[]},data));
+  }
+  save();cm('project');renderProjects();showToast('✓ Kaydedildi');
+}
+
+function deleteProject(id){
+  db.projects=db.projects.filter(function(p){return p.id!==id});
+  db.responses=db.responses.filter(function(r){return r.projectId!==id});
+  save();renderProjects();showToast('Proje silindi');
+}
+
+// ================================================================
+// QUESTION CRUD
+// ================================================================
+function omQuestion(catCtx){
+  editQId=null;
+  document.getElementById('m-q-title').textContent='Soru Ekle';
+  document.getElementById('qf-text').value='';
+  document.getElementById('qf-sub').value='';
+  document.getElementById('qf-type').value='text';
+  document.getElementById('qf-options').value='';
+  document.getElementById('qf-mcq-area').style.display='none';
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  var ca=document.getElementById('qf-cat-area');
+  if(proj&&proj.structure==='cats'){
+    ca.style.display='block';
+    var sel=document.getElementById('qf-cat');
+    sel.innerHTML='<option value="">-- Kategori Seç --</option>'+(proj.categories||[]).map(function(c){
+      return '<option value="'+safeId(c.id)+'"'+(catCtx&&c.id===catCtx?' selected':'')+'>'+esc(c.name)+'</option>';
+    }).join('');
+  } else ca.style.display='none';
+  openM('question');
+}
+
+function editQuestion(id){
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj) return;
+  var q=proj.questions.find(function(q){return q.id===id});
+  if(!q) return;
+  editQId=id;
+  document.getElementById('m-q-title').textContent='Soruyu Düzenle';
+  document.getElementById('qf-text').value=q.text||'';
+  document.getElementById('qf-sub').value=q.subtext||'';
+  document.getElementById('qf-type').value=q.type||'text';
+  document.getElementById('qf-options').value=(q.options||[]).join('\n');
+  document.getElementById('qf-mcq-area').style.display=q.type==='mcq'?'block':'none';
+  var ca=document.getElementById('qf-cat-area');
+  if(proj.structure==='cats'){
+    ca.style.display='block';
+    var sel=document.getElementById('qf-cat');
+    sel.innerHTML='<option value="">-- Kategori Seç --</option>'+(proj.categories||[]).map(function(c){
+      return '<option value="'+safeId(c.id)+'"'+(c.id===q.catId?' selected':'')+'>'+esc(c.name)+'</option>';
+    }).join('');
+  } else ca.style.display='none';
+  openM('question');
+}
+
+function onQTypeChange(){
+  var t=document.getElementById('qf-type').value;
+  document.getElementById('qf-mcq-area').style.display=t==='mcq'?'block':'none';
+}
+
+function saveQuestion(){
+  var text=document.getElementById('qf-text').value.trim();
+  if(!text){showToast('Soru metni gerekli');return;}
+  var type=document.getElementById('qf-type').value;
+  var options=type==='mcq'?document.getElementById('qf-options').value.split('\n').map(function(s){return s.trim()}).filter(Boolean):[];
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj) return;
+  var catId=proj.structure==='cats'?document.getElementById('qf-cat').value:'';
+  var data={text:text,subtext:document.getElementById('qf-sub').value.trim(),type:type,options:options,catId:catId};
+  if(editQId){
+    var idx=proj.questions.findIndex(function(q){return q.id===editQId});
+    if(idx>-1) proj.questions[idx]=Object.assign({},proj.questions[idx],data);
+  } else {
+    proj.questions.push(Object.assign({id:'q_'+Date.now()},data));
+  }
+  save();cm('question');renderProjectDetail(document.getElementById('sc-projects'));showToast('✓ Kaydedildi');
+}
+
+function deleteQuestion(id){
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj) return;
+  proj.questions=proj.questions.filter(function(q){return q.id!==id});
+  save();renderProjectDetail(document.getElementById('sc-projects'));showToast('Soru silindi');
+}
+
+// ================================================================
+// CATEGORY CRUD
+// ================================================================
+function omCat(){
+  editCatId=null;
+  editCatColor=COLORS[0];
+  document.getElementById('m-cat-title').textContent='Kategori Ekle';
+  document.getElementById('cf-name').value='';
+  buildColorPicker('cat-color-picker',editCatColor,function(c){editCatColor=c});
+  openM('cat');
+}
+
+function editCat(id){
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  var cat=proj&&proj.categories?proj.categories.find(function(c){return c.id===id}):null;
+  if(!cat) return;
+  editCatId=id;
+  editCatColor=cat.color||COLORS[0];
+  document.getElementById('m-cat-title').textContent='Kategoriyi Düzenle';
+  document.getElementById('cf-name').value=cat.name||'';
+  buildColorPicker('cat-color-picker',editCatColor,function(c){editCatColor=c});
+  openM('cat');
+}
+
+function saveCat(){
+  var name=document.getElementById('cf-name').value.trim();
+  if(!name){showToast('Kategori adı gerekli');return;}
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj) return;
+  if(!proj.categories) proj.categories=[];
+  if(editCatId){
+    var idx=proj.categories.findIndex(function(c){return c.id===editCatId});
+    if(idx>-1) proj.categories[idx]=Object.assign({},proj.categories[idx],{name:name,color:editCatColor});
+  } else {
+    proj.categories.push({id:'c_'+Date.now(),name:name,color:editCatColor});
+  }
+  save();cm('cat');renderProjectDetail(document.getElementById('sc-projects'));showToast('✓ Kaydedildi');
+}
+
+function deleteCat(id){
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj) return;
+  proj.categories=proj.categories.filter(function(c){return c.id!==id});
+  proj.questions.forEach(function(q){if(q.catId===id)q.catId='';});
+  save();renderProjectDetail(document.getElementById('sc-projects'));showToast('Kategori silindi');
+}
+
+// ================================================================
+// COLOR PICKER
+// ================================================================
+function buildColorPicker(containerId, selected, onSelect){
+  var el=document.getElementById(containerId);
+  el.innerHTML=COLORS.map(function(c){
+    return '<div class="color-dot'+(c===selected?' sel':'')+'" style="background:'+c+'" onclick="selectColor(\''+containerId+'\',\''+c+'\',this)"></div>';
+  }).join('');
+  el._cb=onSelect;
+}
+function selectColor(containerId,color,dotEl){
+  var el=document.getElementById(containerId);
+  el.querySelectorAll('.color-dot').forEach(function(d){d.classList.remove('sel')});
+  dotEl.classList.add('sel');
+  if(el._cb) el._cb(color);
+}
+
+// ================================================================
+// SURVEY FLOW
+// ================================================================
+var surveyPersonCount=1;
+var surveyPersonLabels=[];
+
+function changePersonCount(delta){
+  surveyPersonCount=Math.max(1,Math.min(8,surveyPersonCount+delta));
+  document.getElementById('person-count-display').textContent=surveyPersonCount;
+  var area=document.getElementById('person-labels-area');
+  if(surveyPersonCount>1){
+    var existing=[];
+    area.querySelectorAll('input').forEach(function(inp){existing.push(inp.value)});
+    area.innerHTML='';
+    for(var i=0;i<surveyPersonCount;i++){
+      var row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:7px';
+      row.innerHTML='<div style="font-size:13px;color:var(--text2);flex-shrink:0;min-width:52px">Kişi '+(i+1)+'</div>'
+        +'<input class="inp" id="plabel-'+i+'" placeholder="Etiket (Erkek, Ali...)" value="'+(existing[i]||'')+'" autocomplete="off" style="flex:1">';
+      area.appendChild(row);
+    }
+  } else {
+    area.innerHTML='';
+  }
+}
+
+function openStartSurveyModal(projId){
+  var proj=db.projects.find(function(p){return p.id===projId});
+  if(!proj){showToast('Proje bulunamadı');return;}
+  if(!proj.questions||proj.questions.length===0){showToast('Önce soru ekleyin');return;}
+  activeProjId=safeId(projId);
+  selMode='fast'; selCustomQs=new Set();
+  surveyPersonCount=1;
+  document.getElementById('person-count-display').textContent='1';
+  document.getElementById('person-labels-area').innerHTML='';
+  document.getElementById('m-start-title').textContent=esc(proj.emoji||'📋')+' '+esc(proj.name);
+  document.getElementById('m-start-sub').textContent=proj.questions.length+' soru · Modu ve kişi sayısını seçin';
+  document.getElementById('mode-fast').className='chip on';
+  document.getElementById('mode-custom').className='chip';
+  document.getElementById('custom-q-selector').style.display='none';
+  openM('start');
+}
+
+function selectMode(m){
+  selMode=m;
+  document.getElementById('mode-fast').className='chip'+(m==='fast'?' on':'');
+  document.getElementById('mode-custom').className='chip'+(m==='custom'?' on':'');
+  var cqs=document.getElementById('custom-q-selector');
+  if(m==='custom'){
+    cqs.style.display='block';
+    var proj=db.projects.find(function(p){return p.id===activeProjId});
+    document.getElementById('custom-q-list').innerHTML=(proj?proj.questions:[]).map(function(q){
+      var qid=safeId(q.id);
+      return '<div style="display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--s2);border:1px solid var(--border);border-radius:9px;margin-bottom:7px;cursor:pointer;min-height:44px" onclick="toggleCQ(\''+qid+'\',this)" id="cq-'+qid+'">'
+        +'<div style="width:20px;height:20px;border:2px solid var(--border2);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px" class="cq-chk"></div>'
+        +'<div style="font-size:14px;line-height:1.4">'+esc(q.text)+'</div>'
+        +'</div>';
+    }).join('');
+  } else cqs.style.display='none';
+}
+
+function toggleCQ(id,el){
+  if(selCustomQs.has(id)){
+    selCustomQs.delete(id);
+    el.querySelector('.cq-chk').textContent='';
+    el.style.borderColor='var(--border)';
+  } else {
+    selCustomQs.add(id);
+    el.querySelector('.cq-chk').textContent='✓';
+    el.style.borderColor='var(--accent)';
+  }
+}
+
+function launchSurvey(){
+  var proj=db.projects.find(function(p){return p.id===activeProjId});
+  if(!proj) return;
+  var qs=proj.questions||[];
+  if(selMode==='custom'){
+    qs=qs.filter(function(q){return selCustomQs.has(q.id)});
+    if(qs.length===0){showToast('En az bir soru seçin');return;}
+  }
+  surveyPersonLabels=[];
+  for(var i=0;i<surveyPersonCount;i++){
+    var inp=document.getElementById('plabel-'+i);
+    surveyPersonLabels.push(inp?inp.value.trim()||('Kişi '+(i+1)):('Kişi '+(i+1)));
+  }
+  cm('start');
+  var n=surveyPersonLabels.length;
+  surveyState={
+    id:'r_'+Date.now(),
+    projectId:proj.id,
+    date:new Date().toISOString(),
+    persons:surveyPersonLabels,
+    profiles:surveyPersonLabels.map(function(lbl){return{note:lbl,age:'',gender:'',nationality:''}}),
+    answersPerPerson:surveyPersonLabels.map(function(){return{}}),
+    notesPerPerson:surveyPersonLabels.map(function(){return{}}),
+    qIds:qs.map(function(q){return q.id}),
+    // step encoding:
+    // {phase:'profile', pi:N} → N. kişinin profil girişi
+    // {phase:'question', qi:N, pi:M} → N. soru, M. kişi
+    // 'done'
+    step:{phase:'profile',pi:0}
+  };
+  showSurveyScreen();
+}
+
+function showSurveyScreen(){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById('sc-survey').classList.add('active');
+  document.getElementById('main-nav').style.display='flex';
+  document.querySelectorAll('.nv').forEach(function(n){n.classList.remove('on')});
+  activeScreen='survey';
+  renderSurveyStep();
+}
+
+function renderSurveyStep(){
+  var el=document.getElementById('sc-survey');
+  var proj=db.projects.find(function(p){return p.id===surveyState.projectId});
+  var clr='var(--accent)';
+  var n=surveyState.persons.length;
+  var isMulti=n>1;
+  var step=surveyState.step;
+  var numQ=surveyState.qIds.length;
+
+  // Progress bar: n profil adımı + (numQ * n) soru adımı
+  var totalSteps=n+numQ*n;
+  function stepIndex(){
+    if(step==='done') return totalSteps;
+    if(step.phase==='profile') return step.pi;
+    return n + step.qi*n + step.pi;
+  }
+  var curStepN=stepIndex()+1;
+  var pct=curStepN/totalSteps*100;
+
+  // ── DONE ──
+  if(step==='done'){
+    el.innerHTML='<div class="sf-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;text-align:center;padding:40px 20px">'
+      +'<div style="font-size:56px;margin-bottom:18px">✅</div>'
+      +'<div class="sec-title" style="font-size:26px;margin-bottom:8px">'+T('Tamamlandı!','Done!')+'</div>'
+      +'<div class="sec-sub" style="margin-bottom:26px">'+(isMulti?n+' '+T('kişi kaydedildi.','people saved.'):T('Cevaplar kaydedildi.','Responses saved.'))+'</div>'
+      +'<button class="btn btn-p" style="max-width:260px" onclick="openRespDetail(\''+safeId(surveyState.savedIds&&surveyState.savedIds[0]||surveyState.id)+'\')">'+T('Cevabı Görüntüle','View Response')+'</button>'
+      +'<button class="btn btn-g" style="max-width:260px;margin-top:8px" onclick="launchNewFromDone()">'+T('Yeni Anket','New Survey')+'</button>'
+      +'<button class="btn btn-g" style="max-width:260px;margin-top:8px" onclick="go(\'home\')">'+T('Ana Sayfa','Home')+'</button>'
+      +'</div>';
+    return;
+  }
+
+  var pi=step.pi;
+  var personLabel=surveyState.persons[pi]||('Kişi '+(pi+1));
+
+  // ── PROFİL ADIMI ──
+  if(step.phase==='profile'){
+    var prof=surveyState.profiles[pi]||{};
+    var g=prof.gender||'';
+    var gChips=['Erkek','Kadın','Diğer'].map(function(gn){
+      return '<div class="gender-chip'+(g===gn?' sel':'')+'" onclick="selectGender(\''+gn+'\',this)">'+gn+'</div>';
+    }).join('');
+    var badge=isMulti?'<div style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dim);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;margin-bottom:12px">👤 '+(pi+1)+'/'+n+' · '+esc(personLabel)+'</div><br>':'';
+    el.innerHTML='<div class="sf-header">'
+      +'<div class="sf-meta"><span>👤 '+T('Profil','Profile')+' '+(pi+1)+(isMulti?'/'+n:'')+'</span><span>'+curStepN+'/'+totalSteps+'</span></div>'
+      +'<div class="prog-track"><div class="prog-fill" style="width:'+pct+'%"></div></div>'
+      +'</div>'
+      +'<div class="sf-body">'+badge
+      +'<div class="ig"><label class="il">'+T('Not / İsim','Note / Name')+'</label>'
+      +'<input class="inp" id="p-note" autocomplete="off" value="'+esc(prof.note||personLabel)+'"></div>'
+      +'<div style="display:flex;gap:10px">'
+      +'<div class="ig" style="flex:1"><label class="il">'+T('Yaş','Age')+'</label>'
+      +'<input class="inp" id="p-age" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="25" value="'+esc(prof.age||'')+'"></div>'
+      +'<div class="ig" style="flex:1"><label class="il">'+T('Uyruk/Şehir','Nationality/City')+'</label>'
+      +'<input class="inp" id="p-nat" placeholder="Fethiye, TR" autocomplete="off" value="'+esc(prof.nationality||'')+'"></div>'
+      +'</div>'
+      +'<div class="ig"><label class="il">'+T('Cinsiyet','Gender')+'</label>'
+      +'<div style="display:flex;gap:8px">'+gChips+'</div></div>'
+      +'</div>'
+      +'<div class="sf-nav">'
+      +'<button class="btn btn-g" onclick="surveyPrev()">← '+T('Geri','Back')+'</button>'
+      +'<button class="btn btn-p" onclick="profileNext()">'+T('Devam →','Continue →')+'</button>'
+      +'</div>';
+    return;
+  }
+
+  // ── SORU ADIMI ──
+  var qi=step.qi;
+  var qId=surveyState.qIds[qi];
+  var q=proj?proj.questions.find(function(q){return q.id===qId}):null;
+  if(!q){stepForward();return;}
+  var cat=proj&&proj.categories?proj.categories.find(function(c){return c.id===q.catId}):null;
+  var qclr=cat&&cat.color?cat.color:clr;
+  var curAnswers=surveyState.answersPerPerson[pi]||{};
+  var curNotes=surveyState.notesPerPerson[pi]||{};
+  var existing=curAnswers[qId];
+  var existingNote=curNotes[qId]||'';
+
+  var personBadge=isMulti?'<div style="margin-bottom:8px"><span style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dim);color:var(--accent);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600">👤 '+(pi+1)+'/'+n+' · '+esc(personLabel)+'</span></div>':'';
+
+  var ansUI='';
+  if(q.type==='rating'){
+    var val=existing||0;
+    ansUI='<div class="star-row" id="star-row">'
+      +[1,2,3,4,5].map(function(i){return '<div class="star'+(i<=val?' lit':'')+'" onclick="setRating('+i+')" id="star-'+i+'">★</div>'}).join('')
+      +'</div>'
+      +'<div style="margin-top:10px"><div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">📝 '+T('Not (isteğe bağlı)','Note (optional)')+'</div>'
+      +'<textarea class="ans-area" id="ans-note" style="min-height:55px" placeholder="'+T('Açık uçlu cevap...','Open-ended answer...')+'">'+esc(existingNote)+'</textarea></div>';
+  } else if(q.type==='mcq'){
+    ansUI='<div class="mcq-opts">'+(q.options||[]).map(function(opt){
+      return '<div class="mcq-opt'+(existing===opt?' sel':'')+'" onclick="selectMCQ(this,\''+esc(opt)+'\')">'+esc(opt)+'</div>';
+    }).join('')+'</div>'
+      +'<div style="margin-top:10px"><div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">📝 '+T('Not (isteğe bağlı)','Note (optional)')+'</div>'
+      +'<textarea class="ans-area" id="ans-note" style="min-height:55px" placeholder="'+T('Açık uçlu cevap...','Open-ended answer...')+'">'+esc(existingNote)+'</textarea></div>';
+  } else {
+    ansUI='<textarea class="ans-area" id="ans-text" placeholder="'+T('Cevabı buraya yazın...','Write the answer here...')+'">'+esc(existing||'')+'</textarea>';
+  }
+
+  var isLastStep=(qi===numQ-1 && pi===n-1);
+  var nextBtnText=isLastStep?'✓ '+T('Bitir','Finish'):T('İleri →','Next →');
+
+  el.innerHTML='<div class="sf-header">'
+    +'<div class="sf-meta">'
+    +'<span style="color:'+qclr+'">'+(cat?esc(cat.name):T('Soru','Question'))+' '+(qi+1)+'/'+numQ+'</span>'
+    +'<span>'+curStepN+'/'+totalSteps+'</span></div>'
+    +'<div class="prog-track"><div class="prog-fill" style="width:'+pct+'%"></div></div>'
+    +'</div>'
+    +'<div class="sf-body">'
+    +personBadge
+    +'<div class="q-card">'
+    +'<div class="q-type-label" style="color:'+qclr+';margin-bottom:8px">'+(QTL[q.type]||T('Yazılı','Text'))+'</div>'
+    +'<div class="q-text">'+esc(q.text)+'</div>'
+    +(q.subtext?'<div class="q-text-sub">'+esc(q.subtext)+'</div>':'')
+    +ansUI
+    +'</div></div>'
+    +'<div class="sf-nav">'
+    +'<button class="btn btn-g" onclick="surveyPrev()">← '+T('Geri','Back')+'</button>'
+    +'<button class="btn btn-s" onclick="surveySkip()">'+T('Atla','Skip')+'</button>'
+    +'<button class="btn btn-p" onclick="surveyNext()">'+nextBtnText+'</button>'
+    +'</div>';
+}
+
+function setRating(val){
+  var step=surveyState.step;
+  if(!step||step==='done'||step.phase==='profile') return;
+  var pi=step.pi;
+  var qId=surveyState.qIds[step.qi];
+  surveyState.answersPerPerson[pi][qId]=val;
+  for(var i=1;i<=5;i++){
+    var s=document.getElementById('star-'+i);
+    if(s) s.className='star'+(i<=val?' lit':'');
+  }
+}
+
+function selectMCQ(el,val){
+  var step=surveyState.step;
+  if(!step||step==='done'||step.phase==='profile') return;
+  var pi=step.pi;
+  var qId=surveyState.qIds[step.qi];
+  document.querySelectorAll('.mcq-opt').forEach(function(o){o.classList.remove('sel')});
+  el.classList.add('sel');
+  surveyState.answersPerPerson[pi][qId]=val;
+}
+
+function selectGender(g,el){
+  var step=surveyState.step;
+  var pi=(step&&step.phase==='profile')?step.pi:0;
+  if(!surveyState.profiles[pi]) surveyState.profiles[pi]={};
+  surveyState.profiles[pi].gender=g;
+  document.querySelectorAll('.gender-chip').forEach(function(e){
+    e.className='gender-chip'+(e.textContent.trim()===g?' sel':'');
+  });
+}
+
+function profileNext(){
+  var step=surveyState.step;
+  var pi=step.pi;
+  var n=surveyState.persons.length;
+  if(!surveyState.profiles[pi]) surveyState.profiles[pi]={};
+  surveyState.profiles[pi].note=(document.getElementById('p-note')||{}).value||surveyState.persons[pi];
+  surveyState.profiles[pi].age=(document.getElementById('p-age')||{}).value||'';
+  surveyState.profiles[pi].nationality=(document.getElementById('p-nat')||{}).value||'';
+  if(pi<n-1){
+    // Sonraki kişinin profili
+    surveyState.step={phase:'profile',pi:pi+1};
+  } else {
+    // Tüm profiller tamam → ilk soruya geç
+    surveyState.step={phase:'question',qi:0,pi:0};
+  }
+  renderSurveyStep();
+}
+
+function surveyNext(){
+  var step=surveyState.step;
+  if(!step||step==='done'||step.phase==='profile') return;
+  var pi=step.pi;
+  var qi=step.qi;
+  var n=surveyState.persons.length;
+  var numQ=surveyState.qIds.length;
+  var qId=surveyState.qIds[qi];
+  var proj=db.projects.find(function(p){return p.id===surveyState.projectId});
+  var q=proj?proj.questions.find(function(q){return q.id===qId}):null;
+
+  // Cevabı kaydet
+  if(q&&q.type==='text'){
+    var ta=document.getElementById('ans-text');
+    var ans=ta?ta.value.trim():'';
+    if(ans) surveyState.answersPerPerson[pi][qId]=ans;
+  }
+  if(q&&(q.type==='mcq'||q.type==='rating')){
+    var noteEl=document.getElementById('ans-note');
+    var note=noteEl?noteEl.value.trim():'';
+    if(note) surveyState.notesPerPerson[pi][qId]=note;
+  }
+
+  stepForward();
+}
+
+function stepForward(){
+  var step=surveyState.step;
+  if(step==='done'||step.phase==='profile') return;
+  var qi=step.qi;
+  var pi=step.pi;
+  var n=surveyState.persons.length;
+  var numQ=surveyState.qIds.length;
+
+  if(pi<n-1){
+    // Aynı soruda sonraki kişi
+    surveyState.step={phase:'question',qi:qi,pi:pi+1};
+  } else if(qi<numQ-1){
+    // Sonraki soru, ilk kişi
+    surveyState.step={phase:'question',qi:qi+1,pi:0};
+  } else {
+    finishSurvey();
+    return;
+  }
+  renderSurveyStep();
+}
+
+function stepBackward(){
+  var step=surveyState.step;
+  if(step==='done') return;
+  var n=surveyState.persons.length;
+  var numQ=surveyState.qIds.length;
+
+  if(step.phase==='question'){
+    var qi=step.qi;
+    var pi=step.pi;
+    if(pi>0){
+      surveyState.step={phase:'question',qi:qi,pi:pi-1};
+    } else if(qi>0){
+      surveyState.step={phase:'question',qi:qi-1,pi:n-1};
+    } else {
+      // İlk soru ilk kişi → son profil adımına dön
+      surveyState.step={phase:'profile',pi:n-1};
+    }
+  } else if(step.phase==='profile'){
+    var pi=step.pi;
+    if(pi>0) surveyState.step={phase:'profile',pi:pi-1};
+    else return; // Zaten ilk adım
+  }
+  renderSurveyStep();
+}
+
+function surveyPrev(){stepBackward();}
+function surveySkip(){stepForward();}
+function cancelSurvey(){surveyState=null;go('home');}
+
+function finishSurvey(){
+  var n=surveyState.persons.length;
+  var savedIds=[];
+  surveyState.persons.forEach(function(personLabel,pi){
+    var prof=surveyState.profiles[pi]||{note:personLabel,age:'',gender:'',nationality:''};
+    var resp={
+      id:'r_'+Date.now()+'_'+pi,
+      projectId:surveyState.projectId,
+      date:surveyState.date,
+      profile:prof,
+      answers:surveyState.answersPerPerson[pi]||{},
+      notes:surveyState.notesPerPerson[pi]||{},
+      qIds:surveyState.qIds,
+      groupId:n>1?surveyState.id:undefined,
+      groupLabel:n>1?personLabel:undefined,
+      step:'done'
+    };
+    db.responses.push(resp);
+    savedIds.push(resp.id);
+  });
+  save();
+  surveyState.step='done';
+  surveyState.savedIds=savedIds;
+  renderSurveyStep();
+  showToast('✓ '+(n>1?n+' kişi kaydedildi':'Kaydedildi'));
+}
+
+function launchNewFromDone(){
+  var pid=surveyState.projectId;
+  surveyState=null;
+  openStartSurveyModal(pid);
+}
+// ================================================================
+// HISTORY
+// ================================================================
+var histFilter='all';
+var histSearch='';
+
+function renderHistory(){
+  var resp=db.responses.slice().reverse();
+  if(histFilter!=='all') resp=resp.filter(function(r){return r.projectId===histFilter});
+  if(histSearch){
+    var s=histSearch.toLowerCase();
+    resp=resp.filter(function(r){
+      var prof=r.profile||{};
+      var ansTxt=Object.values(r.answers||{}).join(' ');
+      return ((prof.note||'')+(prof.nationality||'')+ansTxt).toLowerCase().indexOf(s)>-1;
+    });
+  }
+  var chips=[{id:'all',name:'Tümü'}].concat(db.projects.map(function(p){return{id:p.id,name:(p.emoji||'📋')+' '+p.name}}));
+  var cards=resp.map(function(r){return respCardHTML(r)}).join('');
+  var sv=histSearch;
+  document.getElementById('sc-history').innerHTML='<div class="pad">'
+    +'<div class="sec-title">Cevaplar</div>'
+    +'<div class="sec-sub">'+db.responses.length+' toplam kayıt</div>'
+    +'<div class="ig" style="margin-bottom:10px">'
+    +'<input class="inp" id="hist-search" type="search" placeholder="Ara..." value="'+esc(sv)+'" oninput="histSearchUpdate(this.value)" autocomplete="off">'
+    +'</div>'
+    +'<div class="frow">'+chips.map(function(c){return'<div class="fchip'+(histFilter===c.id?' on':'')+'" onclick="setHistFilter(\''+safeId(c.id)+'\')">'+esc(c.name)+'</div>'}).join('')+'</div>'
+    +'<div id="hist-list">'+(resp.length===0?'<div class="empty"><div class="empty-ico">🔍</div><div class="empty-t">Sonuç yok</div></div>':cards)+'</div>'
+    +'</div>';
+}
+
+function setHistFilter(f){histFilter=f;renderHistory();}
+
+function histSearchUpdate(val){
+  histSearch=val;
+  // Sadece liste kısmını güncelle, input'u yeniden render etme
+  var resp=db.responses.slice().reverse();
+  if(histFilter!=='all') resp=resp.filter(function(r){return r.projectId===histFilter});
+  if(histSearch){
+    var s=histSearch.toLowerCase();
+    resp=resp.filter(function(r){
+      var prof=r.profile||{};
+      var ansTxt=Object.values(r.answers||{}).join(' ');
+      return ((prof.note||'')+(prof.nationality||'')+ansTxt).toLowerCase().indexOf(s)>-1;
+    });
+  }
+  var cards=resp.map(function(r){return respCardHTML(r)}).join('');
+  var listEl=document.getElementById('hist-list');
+  if(listEl) listEl.innerHTML=resp.length===0?'<div class="empty"><div class="empty-ico">🔍</div><div class="empty-t">Sonuç yok</div></div>':cards;
+}
+
+// ================================================================
+// RESPONSE DETAIL
+// ================================================================
+function openRespDetail(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById('sc-detail').classList.add('active');
+  document.getElementById('main-nav').style.display='flex';
+  activeScreen='detail';
+  renderRespDetail(safeId(id),false);
+}
+
+function renderRespDetail(id,editing){
+  var resp=db.responses.find(function(r){return r.id===id});
+  if(!resp) return;
+  var proj=db.projects.find(function(p){return p.id===resp.projectId});
+  if(!proj) return;
+  var el=document.getElementById('sc-detail');
+  var clr='var(--accent)';
+  var prof=resp.profile||{};
+  var dateStr=new Date(resp.date).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  var qIds=resp.qIds||proj.questions.map(function(q){return q.id});
+  var ans=Object.values(resp.answers||{}).filter(function(a){return a!==null&&a!==undefined&&String(a).trim()}).length;
+
+  var qaHtml=qIds.map(function(qid){
+    var q=proj.questions.find(function(q){return q.id===qid});
+    if(!q) return '';
+    var cat=proj.categories?proj.categories.find(function(c){return c.id===q.catId}):null;
+    var qclr=cat&&cat.color?cat.color:clr;
+    var av=resp.answers?resp.answers[qid]:null;
+    var nv=resp.notes?resp.notes[qid]:null;
+    var ansDisplay='';
+    if(editing){
+      if(q.type==='text'){
+        ansDisplay='<div class="dq-a"><textarea data-qid="'+safeId(qid)+'">'+esc(av||'')+'</textarea></div>';
+      } else if(q.type==='rating'){
+        ansDisplay='<div class="dq-a"><input type="number" inputmode="numeric" min="1" max="5" data-qid="'+safeId(qid)+'" value="'+esc(av||'')+'" style="background:transparent;border:none;outline:none;color:var(--text);font-size:16px;width:60px"></div>';
+      } else if(q.type==='mcq'){
+        var optsHtml=(q.options||[]).map(function(opt){
+          return '<div class="mcq-opt'+(av===opt?' sel':'')+'" style="margin-bottom:6px;font-size:14px" onclick="this.closest(\'[data-qid]\').querySelectorAll(\'.mcq-opt\').forEach(function(o){o.classList.remove(\'sel\')});this.classList.add(\'sel\')" data-opt="'+esc(opt)+'">'+esc(opt)+'</div>';
+        }).join('');
+        ansDisplay='<div class="dq-a" data-qid="'+safeId(qid)+'">'+optsHtml+'</div>'
+          +'<div style="margin-top:8px"><div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">📝 Açık Uçlu Cevap</div>'
+          +'<textarea class="inp" data-note-qid="'+safeId(qid)+'" style="min-height:60px;font-size:16px;line-height:1.5" placeholder="Açık uçlu cevap...">'+esc(nv||'')+'</textarea></div>';
+      }
+    } else {
+      var displayVal=av;
+      if(q.type==='rating'&&av) displayVal='★'.repeat(av)+'☆'.repeat(5-av)+' ('+av+'/5)';
+      var noteDisplay=nv?'<div style="margin-top:6px;font-size:13px;color:var(--text2);background:var(--s2);padding:10px 12px;border-radius:var(--r-sm);border-left:2px solid var(--accent2);line-height:1.5">📝 '+esc(nv)+'</div>':'';
+      ansDisplay='<div class="dq-a'+(displayVal?'':' empty')+'">'+esc(displayVal?String(displayVal):'Cevap verilmedi')+'</div>'+noteDisplay;
+    }
+    return '<div class="dq">'
+      +'<div class="dq-label" style="color:'+qclr+'">'+(cat?esc(cat.name)+' · ':'')+esc(QTL[q.type]||'')+'</div>'
+      +'<div class="dq-q">'+esc(q.text)+'</div>'
+      +ansDisplay+'</div>';
+  }).join('');
+
+  var profileEditHtml=editing?'<div class="ig"><label class="il">Not / İsim</label><input class="inp" id="e-note" value="'+esc(prof.note||'')+'" autocomplete="off"></div>'
+    +'<div style="display:flex;gap:10px">'
+    +'<div class="ig" style="flex:1"><label class="il">Yaş</label><input class="inp" id="e-age" type="number" inputmode="numeric" value="'+esc(prof.age||'')+'"></div>'
+    +'<div class="ig" style="flex:1"><label class="il">Uyruk/Şehir</label><input class="inp" id="e-nat" value="'+esc(prof.nationality||'')+'" autocomplete="off"></div>'
+    +'</div>'
+    +'<div class="ig"><label class="il">Cinsiyet</label><input class="inp" id="e-gender" value="'+esc(prof.gender||'')+'" autocomplete="off"></div>'
+    +'<div class="divl"></div>':'';
+
+  var actionBtns=editing
+    ?'<button class="btn btn-p btn-sm" onclick="saveRespEdit(\''+safeId(id)+'\')">✓ Kaydet</button>'
+      +'<button class="btn btn-g btn-sm" onclick="renderRespDetail(\''+safeId(id)+'\',false)">İptal</button>'
+    :'<button class="btn btn-s btn-sm" onclick="renderRespDetail(\''+safeId(id)+'\',true)">✏️ Düzenle</button>'
+      +'<button class="btn btn-s btn-sm" onclick="openExportModal(\''+safeId(id)+'\',\'resp\')">📸 Export</button>'
+      +'<button class="btn btn-d btn-sm" style="width:auto;padding:0 14px" onclick="confirmDelete(function(){deleteResp(\''+safeId(id)+'\')})">🗑️</button>';
+
+  el.innerHTML='<div class="back-bar" onclick="backFromDetail()">← Geri</div>'
+    +'<div class="pad">'
+    +'<div class="card card-hi" style="border-left-color:'+clr+';margin-bottom:18px">'
+    +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">'
+    +'<div class="resp-avatar" style="background:'+clr+';width:44px;height:44px;font-size:18px">'+(prof.note||'?').charAt(0).toUpperCase()+'</div>'
+    +'<div><div style="font-weight:700;font-size:16px">'+esc(prof.note||'İsimsiz')+'</div>'
+    +'<div style="font-size:12px;color:var(--text2)">'+dateStr+'</div></div></div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'
+    +(prof.age?'<span class="tag tag-g">'+esc(prof.age)+' yaş</span>':'')
+    +(prof.gender?'<span class="tag tag-b">'+esc(prof.gender)+'</span>':'')
+    +(prof.nationality?'<span class="tag tag-y">'+esc(prof.nationality)+'</span>':'')
+    +'<span class="tag tag-p">'+esc(proj.emoji||'📋')+' '+esc(proj.name)+'</span>'
+    +'<span class="tag tag-r">'+ans+'/'+qIds.length+' cevap</span>'
+    +'</div>'
+    +'<div class="btn-row" style="flex-wrap:wrap;gap:6px">'+actionBtns+'</div>'
+    +'</div>'
+    +profileEditHtml
+    +qaHtml+'</div>';
+}
+
+function saveRespEdit(id){
+  var idx=db.responses.findIndex(function(r){return r.id===id});
+  if(idx===-1) return;
+  var proj=db.projects.find(function(p){return p.id===db.responses[idx].projectId});
+  var en=document.getElementById('e-note');
+  var ea=document.getElementById('e-age');
+  var enat=document.getElementById('e-nat');
+  var eg=document.getElementById('e-gender');
+  if(en) db.responses[idx].profile.note=en.value.trim();
+  if(ea) db.responses[idx].profile.age=ea.value.trim();
+  if(enat) db.responses[idx].profile.nationality=enat.value.trim();
+  if(eg) db.responses[idx].profile.gender=eg.value.trim();
+  document.querySelectorAll('[data-qid]').forEach(function(el){
+    var qid=el.getAttribute('data-qid');
+    var q=proj?proj.questions.find(function(q){return q.id===qid}):null;
+    if(!q) return;
+    if(q.type==='text'&&el.tagName==='TEXTAREA') db.responses[idx].answers[qid]=el.value.trim();
+    else if(q.type==='rating'&&el.tagName==='INPUT') db.responses[idx].answers[qid]=parseInt(el.value)||null;
+    else if(q.type==='mcq'){var sel=el.querySelector('.mcq-opt.sel');if(sel) db.responses[idx].answers[qid]=sel.getAttribute('data-opt');}
+  });
+  // MCQ/rating note alanlarını kaydet
+  if(!db.responses[idx].notes) db.responses[idx].notes={};
+  document.querySelectorAll('[data-note-qid]').forEach(function(el){
+    var qid=el.getAttribute('data-note-qid');
+    db.responses[idx].notes[qid]=el.value.trim()||null;
+  });
+  save();renderRespDetail(id,false);showToast('✓ Kaydedildi');
+}
+
+function deleteResp(id){
+  db.responses=db.responses.filter(function(r){return r.id!==id});
+  save();backFromDetail();showToast('Cevap silindi');
+}
+
+function backFromDetail(){go('history');}
+
+// ================================================================
+// STATS
+// ================================================================
+function renderStats(){
+  var el=document.getElementById('sc-stats');
+  if(db.responses.length===0){
+    el.innerHTML='<div class="pad"><div class="sec-title">İstatistikler</div>'
+      +'<div class="empty"><div class="empty-ico">📊</div><div class="empty-t">Veri yok</div>'
+      +'<div class="empty-s">Anket yaparak istatistikleri görün</div></div></div>';
+    return;
+  }
+  var pfEl=document.getElementById('stats-pf');
+  var projFilter=pfEl?pfEl.value:'all';
+  var resps=projFilter==='all'?db.responses:db.responses.filter(function(r){return r.projectId===projFilter});
+  var total=resps.length;
+  var ages=resps.filter(function(r){return r.profile&&r.profile.age}).map(function(r){return parseInt(r.profile.age)});
+  var avgAge=ages.length?Math.round(ages.reduce(function(a,b){return a+b},0)/ages.length):'–';
+  var natMap={},gMap={},projMap={};
+  resps.forEach(function(r){
+    var n=(r.profile&&r.profile.nationality)||'Belirtilmemiş';
+    natMap[n]=(natMap[n]||0)+1;
+    var g=(r.profile&&r.profile.gender)||'Belirtilmemiş';
+    gMap[g]=(gMap[g]||0)+1;
+    var p=db.projects.find(function(pp){return pp.id===r.projectId});
+    if(p){var pn=p.name;projMap[pn]=(projMap[pn]||0)+1;}
+  });
+  var maxNat=Math.max.apply(null,Object.values(natMap).concat([1]));
+  var maxG=Math.max.apply(null,Object.values(gMap).concat([1]));
+  var maxP=Math.max.apply(null,Object.values(projMap).concat([1]));
+
+  var qStatsHtml='';
+  if(projFilter!=='all'){
+    var proj=db.projects.find(function(p){return p.id===projFilter});
+    if(proj){
+      var qStats=(proj.questions||[]).map(function(q){
+        var a=resps.filter(function(r){return r.answers&&r.answers[q.id]!==null&&r.answers[q.id]!==undefined&&String(r.answers[q.id]).trim()}).length;
+        return{q:q,ans:a,pct:total?Math.round(a/total*100):0};
+      }).sort(function(a,b){return b.ans-a.ans}).slice(0,8);
+      qStatsHtml='<div class="card" style="margin-bottom:12px"><div style="font-weight:700;font-size:14px;margin-bottom:12px">🏆 '+T('En Çok Cevaplanan','Most Answered')+'</div>'
+        +qStats.map(function(s){return'<div class="stat-bar-row"><div class="sbl">'+esc(s.q.text.slice(0,26))+'…</div><div class="sbt"><div class="sbf" style="width:'+s.pct+'%"></div></div><div class="sbc" style="width:36px">'+s.pct+'%</div></div>'}).join('')
+        +'</div>';
+      // MCQ breakdown
+      (proj.questions||[]).filter(function(q){return q.type==='mcq'}).forEach(function(q){
+        var om={};(q.options||[]).forEach(function(o){om[o]=0});
+        resps.forEach(function(r){var a=r.answers&&r.answers[q.id];if(a&&om[a]!==undefined)om[a]++;});
+        var totalAns=Object.values(om).reduce(function(a,b){return a+b},0);
+        qStatsHtml+='<div class="card" style="margin-bottom:12px">'
+          +'<div style="font-weight:700;font-size:13px;margin-bottom:3px;line-height:1.4">'+esc(q.text)+'</div>'
+          +'<div style="font-size:11px;color:var(--text3);margin-bottom:10px">Çoktan Seçmeli Dağılım</div>'
+          +Object.entries(om).map(function(e){var pct=totalAns?Math.round(e[1]/totalAns*100):0;return'<div class="stat-bar-row"><div class="sbl">'+esc(e[0])+'</div><div class="sbt"><div class="sbf" style="width:'+pct+'%;background:var(--accent2)"></div></div><div class="sbc" style="width:36px">%'+pct+'</div></div>'}).join('')
+          +'</div>';
+      });
+      // Rating breakdown
+      (proj.questions||[]).filter(function(q){return q.type==='rating'}).forEach(function(q){
+        var vals=resps.map(function(r){return r.answers&&r.answers[q.id]}).filter(function(v){return v>0});
+        var avg=vals.length?(vals.reduce(function(a,b){return a+b},0)/vals.length).toFixed(1):'–';
+        qStatsHtml+='<div class="card" style="margin-bottom:12px">'
+          +'<div style="font-weight:700;font-size:13px;margin-bottom:3px">'+esc(q.text)+'</div>'
+          +'<div style="font-size:11px;color:var(--text3);margin-bottom:8px">Ortalama Puan</div>'
+          +'<div style="font-family:\'Syne\',sans-serif;font-size:32px;color:var(--accent2)">'+avg+' <span style="font-size:16px;color:var(--text3)">/ 5</span></div>'
+          +'</div>';
+      });
+    }
+  }
+
+  el.innerHTML='<div class="pad">'
+    +'<div class="sec-title">'+T('İstatistikler','Statistics')+'</div>'
+    +'<div class="sec-sub">'+total+' '+T('kayıt analiz ediliyor','records analyzed')+'</div>'
+    +'<div class="ig" style="margin-bottom:14px"><label class="il">'+T('Proje Filtresi','Project Filter')+'</label>'
+    +'<select class="inp" id="stats-pf" onchange="renderStats()">'
+    +'<option value="all">'+T('Tüm Projeler','All Projects')+'</option>'
+    +db.projects.map(function(p){return'<option value="'+safeId(p.id)+'"'+(projFilter===p.id?' selected':'')+'>'+esc(p.emoji||'📋')+' '+esc(p.name)+'</option>'}).join('')
+    +'</select></div>'
+    +'<div class="stats-mini" style="margin-bottom:14px">'
+    +'<div class="stat-mini-box"><div class="stat-mini-n">'+total+'</div><div class="stat-mini-l">'+T('Cevap','Responses')+'</div></div>'
+    +'<div class="stat-mini-box"><div class="stat-mini-n">'+avgAge+'</div><div class="stat-mini-l">'+T('Ort. Yaş','Avg Age')+'</div></div>'
+    +'<div class="stat-mini-box"><div class="stat-mini-n">'+Object.keys(natMap).length+'</div><div class="stat-mini-l">'+T('Uyruk','Nationalities')+'</div></div>'
+    +'</div>'
+    +'<div class="card" style="margin-bottom:12px"><div style="font-weight:700;font-size:14px;margin-bottom:12px">👥 '+T('Cinsiyet','Gender')+'</div>'
+    +Object.entries(gMap).map(function(e){var pct=Math.round(e[1]/maxG*100);return'<div class="stat-bar-row"><div class="sbl">'+esc(e[0])+'</div><div class="sbt"><div class="sbf" style="width:'+pct+'%;background:var(--blue)"></div></div><div class="sbc" style="width:36px">'+e[1]+'</div></div>'}).join('')
+    +'</div>'
+    +'<div class="card" style="margin-bottom:12px"><div style="font-weight:700;font-size:14px;margin-bottom:12px">🌍 '+T('Uyruk / Şehir','Nationality / City')+'</div>'
+    +Object.entries(natMap).sort(function(a,b){return b[1]-a[1]}).slice(0,8).map(function(e){var pct=Math.round(e[1]/maxNat*100);return'<div class="stat-bar-row"><div class="sbl">'+esc(e[0])+'</div><div class="sbt"><div class="sbf" style="width:'+pct+'%;background:var(--pink)"></div></div><div class="sbc" style="width:36px">'+e[1]+'</div></div>'}).join('')
+    +'</div>'
+    +(projFilter==='all'?'<div class="card" style="margin-bottom:12px"><div style="font-weight:700;font-size:14px;margin-bottom:12px">📁 '+T('Projeye Göre','By Project')+'</div>'
+      +Object.entries(projMap).map(function(e){var pct=Math.round(e[1]/maxP*100);return'<div class="stat-bar-row"><div class="sbl">'+esc(e[0].slice(0,15))+'</div><div class="sbt"><div class="sbf" style="width:'+pct+'%;background:var(--accent2)"></div></div><div class="sbc" style="width:36px">'+e[1]+'</div></div>'}).join('')
+      +'</div>':'')
+    +qStatsHtml+'</div>';
+}
+
+// ================================================================
+// EXPORT
+// ================================================================
+function openExportModal(id,type){
+  var c=document.getElementById('export-modal-content');
+  if(type==='proj'){
+    var pid=safeId(id);
+    c.innerHTML='<div class="export-section"><div class="export-title">📥 CSV İndir</div>'
+      +'<div class="export-sub">Excel\'de açılabilir format</div>'
+      +'<button class="btn btn-p" onclick="exportCSV(\''+pid+'\')">⬇️ CSV İndir</button></div>'
+      +'<div class="export-section"><div class="export-title">📦 JSON İndir</div>'
+      +'<div class="export-sub">Ham veri JSON formatında</div>'
+      +'<button class="btn btn-s" onclick="exportJSON(\''+pid+'\')">⬇️ JSON İndir</button></div>'
+      +'<div class="export-section"><div class="export-title">📡 QR Kod & Link</div>'
+      +'<div class="export-sub">Başkalarının doldurabileceği link</div>'
+      +'<button class="btn btn-s" onclick="cm(\'export\');openQRModal(\''+pid+'\')">📡 QR Oluştur</button></div>';
+  } else {
+    var rid=safeId(id);
+    c.innerHTML='<div class="export-section"><div class="export-title">🤖 AI ile Öne Çıkan Cevap</div>'
+      +'<div class="export-sub">En çarpıcı cevabı AI seçer + Instagram caption üretir</div>'
+      +'<button class="btn btn-p" onclick="aiPick(\''+rid+'\')">✨ AI Seçimi</button>'
+      +'<div id="ai-pick-result"></div></div>'
+      +'<div class="export-section"><div class="export-title">📄 Cevap Özeti</div>'
+      +'<div class="export-sub">AI özeti + Instagram post metni</div>'
+      +'<button class="btn btn-s" onclick="aiSummary(\''+rid+'\')">📝 Özet Üret</button>'
+      +'<div id="ai-sum-result"></div></div>'
+      +'<div class="export-section"><div class="export-title">📋 Manuel Alıntı</div>'
+      +'<div class="export-sub">Bir cevabı seçip kopyala</div>'
+      +'<select class="inp" id="manual-q-sel" style="margin-bottom:10px">'
+      +getFilledQOptions(rid)
+      +'</select>'
+      +'<button class="btn btn-g" onclick="manualQuote(\''+rid+'\')">📋 Kopyala</button>'
+      +'<div id="manual-q-result"></div></div>';
+  }
+  openM('export');
+}
+
+function getFilledQOptions(respId){
+  var resp=db.responses.find(function(r){return r.id===respId});
+  var proj=resp?db.projects.find(function(p){return p.id===resp.projectId}):null;
+  if(!resp||!proj) return '';
+  return (resp.qIds||proj.questions.map(function(q){return q.id})).map(function(qid){
+    var q=proj.questions.find(function(q){return q.id===qid});
+    var ans=resp.answers&&resp.answers[qid];
+    if(!ans||!q) return '';
+    return '<option value="'+safeId(qid)+'">'+esc(q.text.slice(0,50))+'</option>';
+  }).filter(Boolean).join('');
+}
+
+async function aiPick(respId){
+  var resp=db.responses.find(function(r){return r.id===respId});
+  var proj=db.projects.find(function(p){return p.id===(resp&&resp.projectId)});
+  if(!resp||!proj) return;
+  var el=document.getElementById('ai-pick-result');
+  el.innerHTML='<div class="ai-loading"><div class="spinner"></div>AI analiz ediyor...</div>';
+  var filled=Object.entries(resp.answers||{}).filter(function(e){return e[1]!==null&&e[1]!==undefined&&String(e[1]).trim()}).map(function(e){
+    var q=proj.questions.find(function(q){return q.id===e[0]});
+    return 'S: '+(q?q.text:e[0])+'\nC: '+e[1];
+  }).join('\n\n');
+  if(!filled){el.innerHTML='<div style="color:var(--red);font-size:13px;padding:8px">Cevaplanmış soru bulunamadı</div>';return;}
+  try{
+    var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:800,
+        system:'Saha araştırması verisi analiz et. En çarpıcı, düşündürücü cevabı seç. SADECE JSON döndür: {"q":"soru metni","a":"cevap metni","caption":"instagram caption (emoji+hashtag)","why":"seçme nedeni kısa"}',
+        messages:[{role:'user',content:'Proje: '+proj.name+'\nKişi: '+((resp.profile&&resp.profile.note)||'')+' '+((resp.profile&&resp.profile.age)||'')+' '+((resp.profile&&resp.profile.nationality)||'')+'\n\n'+filled}]
+      })
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    var d=await r.json();
+    var raw=(d.content&&d.content[0]&&d.content[0].text)||'{}';
+    var parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    el.innerHTML='<div class="ai-box">'
+      +'<div style="font-size:11px;color:var(--text3);margin-bottom:8px">🤖 '+esc(parsed.why||'')+'</div>'
+      +'<div style="font-size:12px;color:var(--text2);margin-bottom:6px;font-style:italic">'+esc(parsed.q)+'</div>'
+      +'<div style="font-weight:700;font-size:15px;color:var(--text);margin-bottom:12px;line-height:1.5">"'+esc(parsed.a)+'"</div>'
+      +'<div class="divl"></div>'
+      +'<div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase">📸 Caption</div>'
+      +'<div style="font-size:13px;line-height:1.7;color:var(--text);background:var(--bg);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word" id="ai-cap">'+esc(parsed.caption)+'</div>'
+      +'<button class="btn btn-g btn-sm" style="margin-top:8px" onclick="copyEl(\'ai-cap\')">📋 Kopyala</button>'
+      +'</div>';
+  }catch(e){
+    el.innerHTML='<div style="color:var(--red);font-size:13px;padding:10px;background:var(--red-dim);border-radius:8px">⚠️ '+esc(e.message||'Bilinmeyen hata')+'<br><span style="font-size:11px;color:var(--text2)">İnternet bağlantınızı kontrol edin.</span></div>';
+  }
+}
+
+async function aiSummary(respId){
+  var resp=db.responses.find(function(r){return r.id===respId});
+  var proj=db.projects.find(function(p){return p.id===(resp&&resp.projectId)});
+  if(!resp||!proj) return;
+  var el=document.getElementById('ai-sum-result');
+  el.innerHTML='<div class="ai-loading"><div class="spinner"></div>Özet oluşturuluyor...</div>';
+  var filled=Object.entries(resp.answers||{}).filter(function(e){return e[1]!==null&&e[1]!==undefined&&String(e[1]).trim()}).map(function(e){
+    var q=proj.questions.find(function(q){return q.id===e[0]});
+    return 'S: '+(q?q.text:e[0])+'\nC: '+e[1];
+  }).join('\n\n');
+  if(!filled){el.innerHTML='<div style="color:var(--red);font-size:13px;padding:8px">Cevaplanmış soru bulunamadı</div>';return;}
+  try{
+    var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:800,
+        system:'Saha araştırması cevaplarını analiz et. SADECE JSON döndür: {"summary":"kişinin görüşleri ve felsefi profili 3-4 cümle","caption":"instagram post metni (emoji+hashtag)"}',
+        messages:[{role:'user',content:'Proje: '+proj.name+'\nKişi: '+((resp.profile&&resp.profile.note)||'')+' '+((resp.profile&&resp.profile.age)||'')+' '+((resp.profile&&resp.profile.nationality)||'')+'\n\n'+filled}]
+      })
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    var d=await r.json();
+    var raw=(d.content&&d.content[0]&&d.content[0].text)||'{}';
+    var parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    el.innerHTML='<div class="ai-box">'
+      +'<div style="font-size:13px;line-height:1.7;color:var(--text);margin-bottom:12px">'+esc(parsed.summary)+'</div>'
+      +'<div class="divl"></div>'
+      +'<div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase">📸 Instagram Post</div>'
+      +'<div style="font-size:13px;line-height:1.7;color:var(--text);background:var(--bg);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word" id="ai-sum-cap">'+esc(parsed.caption)+'</div>'
+      +'<button class="btn btn-g btn-sm" style="margin-top:8px" onclick="copyEl(\'ai-sum-cap\')">📋 Kopyala</button>'
+      +'</div>';
+  }catch(e){
+    el.innerHTML='<div style="color:var(--red);font-size:13px;padding:10px;background:var(--red-dim);border-radius:8px">⚠️ '+esc(e.message||'Bilinmeyen hata')+'<br><span style="font-size:11px;color:var(--text2)">İnternet bağlantınızı kontrol edin.</span></div>';
+  }
+}
+
+function manualQuote(respId){
+  var resp=db.responses.find(function(r){return r.id===respId});
+  var proj=db.projects.find(function(p){return p.id===(resp&&resp.projectId)});
+  if(!resp||!proj) return;
+  var qid=document.getElementById('manual-q-sel').value;
+  var q=proj.questions.find(function(q){return q.id===qid});
+  var ans=resp.answers&&resp.answers[qid];
+  if(!ans||!q) return;
+  var prof=resp.profile||{};
+  var text='"'+ans+'"\n\n— '+(prof.note||'Anonim')+(prof.age?' · '+prof.age+' yaş':'')+(prof.nationality?' · '+prof.nationality:'')+'\n\n#'+(proj.name.replace(/\s+/g,''))+' #sahaarastirmasi';
+  document.getElementById('manual-q-result').innerHTML='<div class="ai-box" style="margin-top:10px">'
+    +'<div style="font-size:13px;line-height:1.7;color:var(--text);white-space:pre-wrap;word-break:break-word" id="manual-q-text">'+esc(text)+'</div>'
+    +'<button class="btn btn-g btn-sm" style="margin-top:8px" onclick="copyEl(\'manual-q-text\')">📋 Kopyala</button>'
+    +'</div>';
+}
+
+// ================================================================
+// CSV / JSON
+// ================================================================
+function exportCSV(projId){
+  var proj=db.projects.find(function(p){return p.id===projId});
+  if(!proj) return;
+  var resps=db.responses.filter(function(r){return r.projectId===projId});
+  var qs=proj.questions||[];
+  var headers=['Tarih','Not/İsim','Yaş','Cinsiyet','Uyruk/Şehir'].concat(qs.map(function(q){return q.text.replace(/"/g,"'")}));
+  var rows=resps.map(function(r){
+    var prof=r.profile||{};
+    var base=[new Date(r.date).toLocaleDateString('tr-TR'),prof.note||'',prof.age||'',prof.gender||'',prof.nationality||''];
+    var ans=qs.map(function(q){var a=r.answers&&r.answers[q.id];return a!==null&&a!==undefined?String(a):''});
+    return base.concat(ans).map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(',');
+  });
+  var csv=[headers.map(function(h){return'"'+h+'"'}).join(',')].concat(rows).join('\n');
+  dlFile(proj.name+'_veriler.csv','text/csv;charset=utf-8;','\uFEFF'+csv);
+  showToast('✓ CSV indirildi');
+}
+
+function exportJSON(projId){
+  var proj=db.projects.find(function(p){return p.id===projId});
+  if(!proj) return;
+  dlFile(proj.name+'_veriler.json','application/json',JSON.stringify({project:proj,responses:db.responses.filter(function(r){return r.projectId===projId})},null,2));
+  showToast('✓ JSON indirildi');
+}
+
+function dlFile(name,mime,content){
+  try{
+    var blob=new Blob([content],{type:mime});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);document.body.removeChild(a)},1000);
+  }catch(e){showToast('İndirme hatası: '+e.message);}
+}
+
+
+// ================================================================
+// DELETE CONFIRM
+// ================================================================
+function confirmDelete(cb){
+  pendingDelCb=cb;
+  document.getElementById('del-confirm-btn').onclick=function(){if(pendingDelCb)pendingDelCb();cm('delete');};
+  openM('delete');
+}
+
+// ================================================================
+// MODAL OPEN/CLOSE — with body scroll lock
+// ================================================================
+function openM(id){
+  document.getElementById('m-'+id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function cm(id){
+  document.getElementById('m-'+id).classList.remove('open');
+  // only unlock if no other modal open
+  if(!document.querySelector('.modal-ov.open')) document.body.style.overflow='';
+}
+
+// ================================================================
+// COPY — works on HTTP + old Android
+// ================================================================
+function copyEl(elementId){
+  var el=document.getElementById(elementId);
+  if(!el) return;
+  var text=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?el.value:el.textContent;
+  safeCopy(text);
+}
+
+// ================================================================
+// TOAST
+// ================================================================
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2400);
+}
+
+// ================================================================
+// IMPORT FROM OLD "FELSEFİ ANKET" APP
+// ================================================================
+// Old structure: surveys[] = [{id, person, date, status, persons[], answers[personIdx][qIdx]{selected,note}, bonusAnswers...}]
+// Old QUESTIONS had: {cat, text, opts[]}
+// We convert each survey → one response in a "Felsefi Anket" project
+
+var OLD_QUESTIONS=[
+  {cat:"İnsan Doğası",   text:"İnsanlar özünde iyi mi, yoksa kötü mü?",                                              opts:["İyi","Kötü"]},
+  {cat:"İnsan Doğası",   text:"Bir insan hiç değişmez mi, yoksa tamamen değişebilir mi?",                            opts:["Değişmez","Değişebilir"]},
+  {cat:"İnsan Doğası",   text:"İnsanı diğer canlılardan üstün kılan şey nedir — akıl mı, duygu mu?",                opts:["Akıl","Duygu"]},
+  {cat:"Etik & Değerler",text:"Ahlak toplumdan mı öğrenilir, yoksa doğuştan mı gelir?",                             opts:["Öğrenilir","Doğuştan"]},
+  {cat:"Etik & Değerler",text:"İyi niyet kötü sonucu haklı kılar mı?",                                              opts:["Evet","Hayır"]},
+  {cat:"Etik & Değerler",text:"Adalet mi, merhamet mi — birini seçmek zorunda kalsan?",                              opts:["Adalet","Merhamet"]},
+  {cat:"Toplum & Adalet",text:"Eşitlik mi, özgürlük mi daha temel bir hak?",                                        opts:["Eşitlik","Özgürlük"]},
+  {cat:"Toplum & Adalet",text:"Toplumu bir arada tutan şey korku mu, sevgi mi?",                                     opts:["Korku","Sevgi"]},
+  {cat:"Toplum & Adalet",text:"Bir insanın başarısı kendi çabasının mı, yoksa şansın mı ürünüdür?",                 opts:["Çaba","Şans"]},
+  {cat:"Tanrı & Varoluş", text:"Evren bir amaçla mı yaratıldı, yoksa anlamsız bir tesadüf müdür?",                  opts:["Amaçlı","Tesadüf"]},
+  {cat:"Tanrı & Varoluş", text:"Ölümden sonra bir şey var mı?",                                                      opts:["Var","Yok"]},
+  {cat:"Tanrı & Varoluş", text:"Hayatın anlamı dışarıdan mı verilir, içeriden mi yaratılır?",                       opts:["Dışarıdan","İçeriden"]},
+  {cat:"Bilgi & Gerçek",  text:"Mutlak bir gerçek var mı, yoksa her şey göreceli mi?",                              opts:["Var","Göreceli"]},
+  {cat:"Bilgi & Gerçek",  text:"Bilimin açıklayamadığı şeyler var mıdır?",                                          opts:["Var","Yok"]},
+  {cat:"Bilgi & Gerçek",  text:"Acı veren bir gerçek mi, yoksa rahatlatıcı bir yalan mı tercih edilir?",            opts:["Gerçek","Yalan"]},
+  {cat:"Özgürlük & Güç",  text:"Tam özgürlük mümkün müdür, yoksa her zaman bir sınır var mıdır?",                  opts:["Mümkün","Sınır var"]},
+  {cat:"Özgürlük & Güç",  text:"Güç insanı bozar mı, yoksa sadece içindekini ortaya çıkarır mı?",                  opts:["Bozar","Ortaya çıkarır"]},
+  {cat:"Özgürlük & Güç",  text:"Boyun eğmek mi, yoksa özgürce yanılmak mı daha insancadır?",                       opts:["Boyun eğmek","Özgürce yanılmak"]},
+];
+var OLD_BONUS=[
+  {cat:"Bonus",text:"Hayatında en çok neyin peşindesin — anlam mı, başarı mı, mutluluk mu?",          opts:["Anlam","Başarı","Mutluluk"]},
+  {cat:"Bonus",text:"Sence insanlar temelde yalnız mı, yoksa bağlantı içinde mi yaşıyor?",            opts:["Yalnız","Bağlantı içinde"]},
+  {cat:"Bonus",text:"Çok iyi bir kitap okudun mu? Hangisi seni en çok etkiledi?",                     opts:["Evet, etkileyeni var","Pek okumam"]},
+  {cat:"Bonus",text:"Hiç tamamen yanlış olduğunu sonradan anladığın güçlü bir fikrin oldu mu?",       opts:["Evet oldu","Hayır olmadı"]},
+  {cat:"Bonus",text:"Bir insan için en değerli şeyin ne olduğunu düşünüyorsun — zeka mı, empati mi?",opts:["Zeka","Empati"]},
+  {cat:"Bonus",text:"Seninle aynı fikirde olmayan biriyle nasıl başa çıkıyorsun?",                    opts:["Tartışırım","Anlamaya çalışırım","Geçip giderim"]},
+  {cat:"Bonus",text:"Hayatta en çok kimi ya da neyi kaybetmekten korkuyorsun?",                       opts:["Yakınlarımı","Kendimi","Özgürlüğümü"]},
+  {cat:"Bonus",text:"10 yıl sonra nerede olmak istiyorsun?",                                          opts:["Hedefim var","Henüz bilmiyorum"]},
+];
+
+function processOldImport(event){
+  var file=event.target.files[0];
+  if(!file) return;
+  var statusEl=document.getElementById('import-status');
+  statusEl.textContent='Dosya okunuyor...';
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var oldSurveys=JSON.parse(e.target.result);
+      if(!Array.isArray(oldSurveys)) throw new Error('Geçersiz format');
+
+      var isFresh=document.getElementById('import-mode-fresh')&&document.getElementById('import-mode-fresh').className==='chip on';
+      if(isFresh){
+        // Remove existing Felsefi Anket project and its responses
+        var oldProj=db.projects.find(function(p){return p.name==='Felsefi Anket'||p.id==='p_oldfelsefi'});
+        if(oldProj){
+          db.responses=db.responses.filter(function(r){return r.projectId!==oldProj.id});
+          db.projects=db.projects.filter(function(p){return p.id!==oldProj.id});
+        }
+      }
+
+      // Find or create "Felsefi Anket" project
+      var proj=db.projects.find(function(p){return p.name==='Felsefi Anket'});
+      if(!proj){
+        // Build questions from old structure with categories
+        var cats=[
+          {id:'c_human',name:'İnsan Doğası',color:'#6ee7b7'},
+          {id:'c_ethics',name:'Etik & Değerler',color:'#fbbf24'},
+          {id:'c_society',name:'Toplum & Adalet',color:'#60a5fa'},
+          {id:'c_god',name:'Tanrı & Varoluş',color:'#a78bfa'},
+          {id:'c_knowledge',name:'Bilgi & Gerçek',color:'#f472b6'},
+          {id:'c_freedom',name:'Özgürlük & Güç',color:'#fb923c'},
+          {id:'c_bonus',name:'Bonus',color:'#34d399'},
+        ];
+        var catNameToId={
+          'İnsan Doğası':'c_human','Etik & Değerler':'c_ethics',
+          'Toplum & Adalet':'c_society','Tanrı & Varoluş':'c_god',
+          'Bilgi & Gerçek':'c_knowledge','Özgürlük & Güç':'c_freedom','Bonus':'c_bonus'
+        };
+        var allOldQs=OLD_QUESTIONS.concat(OLD_BONUS);
+        var questions=allOldQs.map(function(q,i){
+          return {id:'oq_'+i, text:q.text, subtext:'Seçenekler: '+q.opts.join(' / '),
+            type:'mcq', options:q.opts, catId:catNameToId[q.cat]||''};
+        });
+        proj={id:'p_oldfelsefi',name:'Felsefi Anket',emoji:'🧠',
+          desc:'Eski uygulamadan aktarıldı',color:'#6ee7b7',
+          structure:'cats',categories:cats,questions:questions};
+        db.projects.push(proj);
+      }
+
+      var allOldQs=OLD_QUESTIONS.concat(OLD_BONUS);
+      var imported=0;
+      var skipped=0;
+      var existingIds=new Set(db.responses.map(function(r){return r.id}));
+
+      oldSurveys.forEach(function(s){
+        // Normalize old format
+        if(!s.persons) s.persons=[];
+        if(s.answers&&!Array.isArray(s.answers[0])) s.answers=[s.answers];
+        if(!s.bonusAnswers) s.bonusAnswers=[];
+        var persons=s.persons.length>0?s.persons:['Kişi 1'];
+
+        persons.forEach(function(personName,pi){
+          var respId='r_old_'+s.id+'_'+pi;
+          if(existingIds.has(respId)){skipped++;return;}
+
+          var answers={};
+          // Main questions
+          if(s.answers&&s.answers[pi]){
+            s.answers[pi].forEach(function(ans,qi){
+              var q=proj.questions[qi];
+              if(!q) return;
+              var val=null;
+              if(ans.selected!==null&&ans.selected!==undefined&&OLD_QUESTIONS[qi]){
+                val=OLD_QUESTIONS[qi].opts[ans.selected]||null;
+              }
+              // Store answer + note combined if both exist
+              if(val&&ans.note) answers[q.id]=val+' — '+ans.note;
+              else if(val) answers[q.id]=val;
+              else if(ans.note) answers[q.id]=ans.note;
+            });
+          }
+          // Bonus questions
+          if(s.bonusAnswers&&s.bonusAnswers[pi]){
+            var bonusOffset=OLD_QUESTIONS.length;
+            s.bonusAnswers[pi].forEach(function(ans,qi){
+              var q=proj.questions[bonusOffset+qi];
+              if(!q) return;
+              var val=null;
+              if(ans.selected!==null&&ans.selected!==undefined&&OLD_BONUS[qi]){
+                val=OLD_BONUS[qi].opts[ans.selected]||null;
+              }
+              if(val&&ans.note) answers[q.id]=val+' — '+ans.note;
+              else if(val) answers[q.id]=val;
+              else if(ans.note) answers[q.id]=ans.note;
+            });
+          }
+
+          var resp={
+            id:respId,projectId:proj.id,
+            date:new Date(s.id).toISOString(),// id was Date.now()
+            profile:{note:(persons.length>1?s.person+' · '+personName:s.person)||'',age:'',gender:'',nationality:'Fethiye'},
+            answers:answers,
+            qIds:proj.questions.map(function(q){return q.id}),
+            step:'done',
+          };
+          if(s.status==='rejected') resp.profile.note+=' (Reddetti)';
+          db.responses.push(resp);
+          imported++;
+        });
+      });
+
+      save();
+      event.target.value='';
+      var msg='✅ '+imported+' cevap başarıyla aktarıldı!'+(skipped>0?' ('+skipped+' zaten vardı)':'');
+      statusEl.innerHTML='<div style="color:var(--accent);font-weight:600">'+msg+'</div>'
+        +'<div style="margin-top:6px">📁 "Felsefi Anket" projesi oluşturuldu. Cevaplar sekmesinden görüntüleyebilirsin.</div>';
+      showToast('✓ '+imported+' cevap aktarıldı');
+      renderHome();
+    }catch(err){
+      statusEl.innerHTML='<div style="color:var(--red)">❌ Hata: '+err.message+'<br>Lütfen doğru dosyayı seçtiğinden emin ol.</div>';
+      event.target.value='';
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ================================================================
+// INIT
+// ================================================================
+// Varsayılan projeleri yükle (sadece yoksa ekle)
+var DEFAULT_PROJECTS=[
+  {
+    id:'p_iliski001',name:'Kişilik & İlişki',emoji:'💕',
+    desc:'İlişki tarzını ve duygusal dünyayı deşifre eder',
+    color:'#f472b6',structure:'flat',categories:[],
+    questions:[
+      {id:'il_q01',type:'mcq',text:'Birine ilgi duyduğunu nasıl anlarsın?',subtext:'How do you know you are interested in someone?',options:['Sürekli aklıma gelir','Yanında farklı hissederim','Davranışlarım değişir']},
+      {id:'il_q02',type:'mcq',text:'İlişkide daha çok veren misin, alan mı?',subtext:'In a relationship, are you more of a giver or a taker?',options:['Veren','Alan','Dengeli']},
+      {id:'il_q03',type:'mcq',text:'Kıskançlık ilişkide ne anlama gelir?',subtext:'What does jealousy mean in a relationship?',options:['Sevginin kanıtı','Güvensizliğin işareti','İkisi de olabilir']},
+      {id:'il_q04',type:'mcq',text:'Birine güvenmek için ne kadar süre gerekir?',subtext:'How long does it take to trust someone?',options:['Hemen güvenirim','Zamanla','Asla tam güvenmem']},
+      {id:'il_q05',type:'mcq',text:'Sevdiğin kişiyle tartıştığında ne yaparsın?',subtext:'What do you do when you argue with someone you love?',options:['Susmayı tercih ederim','Konuşmadan duramam','Kaçarım']},
+      {id:'il_q06',type:'mcq',text:'İçindeki bir şeyi paylaşmak istediğinde kimi seçersin?',subtext:'Who do you choose when you want to share something inside?',options:['Kimseyi, içimde tutarım','Çok güvendiğim birini','Uygun hissedersem herkesi']},
+      {id:'il_q07',type:'mcq',text:'Üzüldüğünde ne yaparsın?',subtext:'What do you do when you are sad?',options:['Yalnız kalmak isterim','Birileriyle olmak isterim','Hiçbir şey hissetmez gibi yaparım']},
+      {id:'il_q08',type:'mcq',text:"Biri 'nasılsın?' diye sorduğunda ne yaparsın?",subtext:"What do you do when someone asks 'how are you?'",options:["'İyiyim' derim, geçerim",'Gerçekten nasıl olduğumu söylerim','Kime sorduğuna bakarım']},
+      {id:'il_q09',type:'mcq',text:'Öfkelendiğinde içinden ilk ne çıkar?',subtext:'What comes out of you first when you get angry?',options:['Susarım','Sesim yükselir','Oradan uzaklaşırım']},
+      {id:'il_q10',type:'mcq',text:'Seni en çok hangi his yorar?',subtext:'Which feeling tires you the most?',options:['Beklemek','Hayal kırıklığı','Yalnızlık']},
+      {id:'il_q11',type:'mcq',text:'İlk çekim sende nasıl başlar?',subtext:'How does attraction start for you?',options:['Fiziksel','Zeka & konuşma','Enerji & his']},
+      {id:'il_q12',type:'mcq',text:'Uzun süreli ilişkiyi ayakta tutan nedir?',subtext:'What keeps a long-term relationship going?',options:['Aşk','Saygı','Alışkanlık']},
+      {id:'il_q13',type:'mcq',text:"'Seviyorum' demek zor mu?",subtext:"Is it hard to say 'I love you'?",options:['Hiç zor değil','Çok zor','Söylemek yerine gösteririm']},
+      {id:'il_q14',type:'mcq',text:'İdeal bir akşam nasıl geçer?',subtext:'How does an ideal evening go?',options:['İkimiz baş başa','Arkadaş grubuyla','Yalnız']},
+      {id:'il_q15',type:'mcq',text:'Bitiş acısı mı yoksa belirsizlik acısı mı daha ağır?',subtext:'Is the pain of ending or the pain of uncertainty heavier?',options:['Bitiş','Belirsizlik','İkisi de aynı']},
+      {id:'il_q16',type:'mcq',text:'Birine güvenip yanında tutmaya karar verirken ilk ne bakarsın?',subtext:'What do you look at first when deciding to trust and keep someone close?',options:['Dürüstlüğüne','Sana nasıl davrandığına','İçgüdüme']},
+      {id:'il_q17',type:'mcq',text:'Yalnız olmakla yalnız hissetmek arasındaki fark nedir sence?',subtext:'What is the difference between being alone and feeling alone?',options:['Aynı şey','Tamamen farklı']},
+      {id:'il_q18',type:'mcq',text:'Geçmiş ilişkilerden öğrendin mi?',subtext:'Did you learn from past relationships?',options:['Evet öğrendim','Aynı hataları yaparım','Pek ilişkim olmadı']},
+      {id:'il_q19',type:'mcq',text:'Seni en iyi kim tanır?',subtext:'Who knows you best?',options:['Ailem','En yakın arkadaşım','Ben bile tam bilmiyorum']},
+      {id:'il_q20',type:'mcq',text:'Bir ilişkide asla affetmeyeceğin şey nedir?',subtext:'What is something you would never forgive in a relationship?',options:['İhanet','Yalan','Saygısızlık']}
+    ]
+  },
+  {
+    id:'p_toplum001',name:'Toplum & Güncel',emoji:'🌍',
+    desc:'İnsanın topluma ve sisteme bakışını anlamak',
+    color:'#60a5fa',structure:'flat',categories:[],
+    questions:[
+      {id:'to_q01',type:'mcq',text:'Devlete güveniyor musun?',subtext:'Do you trust the government?',options:['Evet','Hayır','Kısmen']},
+      {id:'to_q02',type:'mcq',text:'Kanunlar adaleti sağlıyor mu?',subtext:'Do laws ensure justice?',options:['Evet','Hayır','Bazen']},
+      {id:'to_q03',type:'mcq',text:'Oy vermek gerçekten bir şeyi değiştirir mi?',subtext:'Does voting really change anything?',options:['Evet','Hayır','Bilmiyorum']},
+      {id:'to_q04',type:'mcq',text:'Para mı, güç mü daha çok şeyi belirler?',subtext:'Does money or power determine more things?',options:['Para','Güç','İkisi iç içe']},
+      {id:'to_q05',type:'mcq',text:'Medyaya güveniyor musun?',subtext:'Do you trust the media?',options:['Evet','Hayır','Seçtiklerime']},
+      {id:'to_q06',type:'mcq',text:'İnsanlar yardım eder mi, yoksa çıkarı olduğu için mi yardım eder?',subtext:'Do people help out of kindness or self-interest?',options:['Gerçekten yardım eder','Çıkarı varsa eder','İkisi de var']},
+      {id:'to_q07',type:'mcq',text:'Sosyal medya insanları birbirine yaklaştırıyor mu, uzaklaştırıyor mu?',subtext:'Does social media bring people closer or push them apart?',options:['Yaklaştırıyor','Uzaklaştırıyor','İkisi de']},
+      {id:'to_q08',type:'mcq',text:'Sosyal medyada gördüklerin seni etkiler mi?',subtext:'Does what you see on social media affect you?',options:['Evet etkiler','Hayır etkilemez','Farkında bile olmadan etkiler']},
+      {id:'to_q09',type:'mcq',text:'Zengin ile fakir arasındaki uçurum kapanabilir mi?',subtext:'Can the gap between rich and poor be closed?',options:['Evet','Hayır','Sistem izin vermez']},
+      {id:'to_q10',type:'mcq',text:'Toplum bireyi mi şekillendirir, birey toplumu mu?',subtext:'Does society shape the individual, or does the individual shape society?',options:['Toplum bireyi','Birey toplumu','Karşılıklı']},
+      {id:'to_q11',type:'mcq',text:'Yabancıya güvenmek ne kadar kolay?',subtext:'How easy is it to trust a stranger?',options:['Kolay','Zor','Duruma göre']},
+      {id:'to_q12',type:'mcq',text:'Kendi kuşağının en büyük zorluğu ne sence?',subtext:'What do you think is the biggest challenge of your generation?',options:['Ekonomik baskı','Kimlik & anlam arayışı','Gelecek belirsizliği','Yalnızlık']},
+      {id:'to_q13',type:'mcq',text:'Teknoloji hayatı kolaylaştırdı mı, karmaşıklaştırdı mı?',subtext:'Has technology made life easier or more complicated?',options:['Kolaylaştırdı','Karmaşıklaştırdı','İkisi de']},
+      {id:'to_q14',type:'mcq',text:'Gençler geleceğe umutla bakıyor mu?',subtext:'Are young people looking to the future with hope?',options:['Evet','Hayır','Karışık']},
+      {id:'to_q15',type:'mcq',text:'Aile kavramı ne ifade ediyor sana?',subtext:'What does the concept of family mean to you?',options:['Güven & sığınak','Zorunluluk & sorumluluk','Sevgi ama bazen yük','Artık eskisi değil']},
+      {id:'to_q16',type:'mcq',text:'20 yıl sonra dünya daha iyi bir yer olacak mı?',subtext:'Will the world be a better place in 20 years?',options:['Evet','Hayır','Bilmiyorum']},
+      {id:'to_q17',type:'mcq',text:'Turizm şehrin kültürünü değiştiriyor mu?',subtext:'Does tourism change the culture of the city?',options:['Evet, iyi yönde','Evet, kötü yönde','Hayır değiştirmiyor']},
+      {id:'to_q18',type:'mcq',text:'Göç etmeyi düşündün mü hiç?',subtext:'Have you ever thought about emigrating?',options:['Evet, düşündüm','Hayır','Zaten geldim']},
+      {id:'to_q19',type:'mcq',text:'Şehrinin en büyük sorunu ne?',subtext:'What is the biggest problem in your city?',options:['İş imkânı','Ulaşım','Pahalılık','Diğer']},
+      {id:'to_q20',type:'mcq',text:'Sosyal medya ve yapay zeka aracılığıyla toplum manipüle edilebilir mi?',subtext:'Can society be manipulated through social media and artificial intelligence?',options:['Evet, zaten ediliyor','Mümkün ama olmadı','Hayır mümkün değil']}
+    ]
+  },
+  {
+    id:'p_eglence001',name:'Eğlence & Pop Kültür',emoji:'😂',
+    desc:'Ortamı ısıtan hafif ve eğlenceli sorular',
+    color:'#fbbf24',structure:'flat',categories:[],
+    questions:[
+      {id:'eg_q01',type:'mcq',text:'Sabah insanı mısın, gece insanı mı?',subtext:'Are you a morning person or a night person?',options:['Sabah','Gece','İkisi de değil']},
+      {id:'eg_q02',type:'mcq',text:'Telefona günde kaç saat bakıyorsun?',subtext:'How many hours a day do you look at your phone?',options:['2 saatten az','2-5 saat','5\'ten fazla','Saymıyorum bile']},
+      {id:'eg_q03',type:'mcq',text:'Yemekte ne önemli — lezzet mi, sunum mu?',subtext:'What matters in food — taste or presentation?',options:['Lezzet','Sunum','İkisi de','Doymasam yeter']},
+      {id:'eg_q04',type:'mcq',text:'Tatilde ne yaparsın?',subtext:'What do you do on vacation?',options:['Dinlenirim','Gezerim','Eğlenirim','Hepsini karıştırırım']},
+      {id:'eg_q05',type:'mcq',text:'Alışveriş yaparken nasıl birisin?',subtext:'What kind of person are you when shopping?',options:['Planlı','Anlık','Vitrine bakarım almam']},
+      {id:'eg_q06',type:'mcq',text:'En çok hangi platformda zaman geçiriyorsun?',subtext:'Which platform do you spend the most time on?',options:['Instagram','TikTok','YouTube','Twitter-X','Hiçbirinde']},
+      {id:'eg_q07',type:'mcq',text:'Paylaşım yaparken ne düşünürsün?',subtext:'What do you think about when posting?',options:['Ne hissedersem paylaşırım','Çok düşünürüm','Neredeyse hiç paylaşmam']},
+      {id:'eg_q08',type:'mcq',text:'Sosyal medyada gördüklerin seni etkiler mi?',subtext:'Does what you see on social media affect you?',options:['Evet etkiler','Hayır etkilemez','Farkında bile olmadan etkiler']},
+      {id:'eg_q09',type:'mcq',text:'Fotoğraf çekmek sana göre mi?',subtext:'Is taking photos your thing?',options:['Her anı çekerim','Sadece özel anlarda','Hiç çekmem, yaşarım']},
+      {id:'eg_q10',type:'mcq',text:"'Offline' bir gün geçirebilir misin?",subtext:'Can you spend a day offline?',options:['Kolayca','Zorlanırım','İmkânsız']},
+      {id:'eg_q11',type:'mcq',text:'Müzik senin için ne ifade eder?',subtext:'What does music mean to you?',options:['Kaçış & sığınak','Enerji & motivasyon','Sadece arka plan','Hayatımın parçası']},
+      {id:'eg_q12',type:'mcq',text:'Film mi, dizi mi?',subtext:'Movies or series?',options:['Film','Dizi','İkisi de','Hiçbiri']},
+      {id:'eg_q13',type:'mcq',text:'Hangi tür müzik dinliyorsun çoğunlukla?',subtext:'What kind of music do you mostly listen to?',options:['Türkçe pop','Yabancı','Hiphop-rap','Rock','Karma']},
+      {id:'eg_q14',type:'mcq',text:'Konser ya da festival deneyimin var mı?',subtext:'Have you been to a concert or festival?',options:['Evet çok','Birkaç kez','Hiç gitmedim','Gitmek isterim']},
+      {id:'eg_q15',type:'mcq',text:'Bir filmin sonu üzücü biterse ne hissedersin?',subtext:'How do you feel when a movie has a sad ending?',options:['Çok etkilenirim','Biraz düşünürüm','Geçer gider']},
+      {id:'eg_q16',type:'mcq',text:'Partide nasıl birisin?',subtext:'What kind of person are you at a party?',options:['Ortamın enerjisi benim','Köşede sessizce gözlemlerim','Erken ayrılırım']},
+      {id:'eg_q17',type:'mcq',text:'Yemek yapmayı seviyor musun?',subtext:'Do you like cooking?',options:['Çok severim','İdare ederim','Hiç sevmem']},
+      {id:'eg_q18',type:'mcq',text:'Spor yapıyor musun?',subtext:'Do you exercise?',options:['Düzenli','Arada','Hiç','Düşünüyorum başlayayım']},
+      {id:'eg_q19',type:'mcq',text:'En son ne zaman kahkaha attın?',subtext:'When was the last time you laughed out loud?',options:['Bugün','Bu hafta','Hatırlamıyorum']},
+      {id:'eg_q20',type:'mcq',text:'Kendini bir film karakterine benzetsen kim olurdun?',subtext:'If you were to compare yourself to a movie character, who would you be?',options:['Kahraman','Yan karakter','Kötü adam','Komik arkadaş']}
+    ]
+  },
+  {
+    id:'p_gelecek001',name:'Gelecek & Hayat Tarzı',emoji:'🔮',
+    desc:'Hayata bakış, öncelikler ve gelecek düşünceleri',
+    color:'#a78bfa',structure:'flat',categories:[],
+    questions:[
+      {id:'gl_q01',type:'mcq',text:'5 yıl sonra nerede olmak istiyorsun?',subtext:'Where do you want to be in 5 years?',options:['Aynı şehirde ama daha iyi','Farklı bir şehirde','Farklı bir ülkede','Bilmiyorum']},
+      {id:'gl_q02',type:'mcq',text:'Hayalindeki iş nedir?',subtext:'What is your dream job?',options:['Zaten yapıyorum','Çok net bir hayalim var','Henüz bilmiyorum','Para kazanmak yeter']},
+      {id:'gl_q03',type:'mcq',text:'Başarı sence ne demek?',subtext:'What does success mean to you?',options:['Para & statü','Mutluluk & huzur','Özgürlük','Etki & iz bırakmak']},
+      {id:'gl_q04',type:'mcq',text:'Risk almaktan korkuyor musun?',subtext:'Are you afraid of taking risks?',options:['Hayır, severim','Evet, korkuyorum','Hesaplı risk alırım']},
+      {id:'gl_q05',type:'mcq',text:'Hayatında en çok neyi değiştirmek isterdin?',subtext:'What would you most want to change in your life?',options:['Kariyerimi','İlişkilerimi','Yaşadığım yeri','Hiçbir şeyi']},
+      {id:'gl_q06',type:'mcq',text:'Para mutluluk getirir mi?',subtext:'Does money bring happiness?',options:['Evet getirir','Hayır getirmez','Yeterince varsa getirir']},
+      {id:'gl_q07',type:'mcq',text:'Çok para kazanmak mı, az ama özgür olmak mı?',subtext:'Earn a lot of money, or less but be free?',options:['Çok para','Az ama özgür','İkisini de isterim']},
+      {id:'gl_q08',type:'mcq',text:'Bir işte ne kadar dayanabilirsin sevmesen de?',subtext:'How long can you stick with a job you do not like?',options:['Hiç','1-2 yıl','Para iyiyse sonuna kadar']},
+      {id:'gl_q09',type:'mcq',text:'Tasarruf mu yaparsın, anı mı yaşarsın?',subtext:'Do you save money or live in the moment?',options:['Tasarruf','Anı yaşa','İkisini dengelemeye çalışırım']},
+      {id:'gl_q10',type:'mcq',text:'Emeklilik sence hâlâ geçerli bir hedef mi?',subtext:'Is retirement still a valid goal in your opinion?',options:['Evet','Hayır, artık mümkün değil','Düşünmedim']},
+      {id:'gl_q11',type:'mcq',text:'Paran olsa nasıl bir hayat sürerdin?',subtext:'If you had money, what kind of life would you live?',options:['Lüks & konforlu','Minimalist & sade','Maceracı & gezgin','Sakin & doğayla iç içe']},
+      {id:'gl_q12',type:'mcq',text:'Yalnız yaşamak ister misin?',subtext:'Would you like to live alone?',options:['Evet, özgürlük','Hayır, yalnızlık bunaltır','Şimdilik evet']},
+      {id:'gl_q13',type:'mcq',text:'Evlilik hâlâ anlamlı bir kurum mu?',subtext:'Is marriage still a meaningful institution?',options:['Evet','Hayır','Değişiyor']},
+      {id:'gl_q14',type:'mcq',text:'Çocuk sahibi olmak istiyor musun?',subtext:'Do you want to have children?',options:['Evet','Hayır','Kararsızım']},
+      {id:'gl_q15',type:'mcq',text:'Dini inançların hayatını ne kadar şekillendiriyor?',subtext:'How much do your religious beliefs shape your life?',options:['Çok','Biraz','Hiç']},
+      {id:'gl_q16',type:'mcq',text:'Ölümden sonra ne olduğunu düşünüyorsun?',subtext:'What do you think happens after death?',options:['Hiçlik','Başka bir hayat','Bilmiyorum','Önemli değil']},
+      {id:'gl_q17',type:'mcq',text:'Hatırlanmak ister misin?',subtext:'Do you want to be remembered?',options:['Evet, çok önemli','Hayır, fark etmez','Sevdiklerim hatırlasın yeter']},
+      {id:'gl_q18',type:'mcq',text:'Hayatının en önemli kararı neydi şimdiye kadar?',subtext:'What has been the most important decision of your life so far?',options:['Eğitim','İlişki','Yer değiştirme','Henüz vermedim']},
+      {id:'gl_q19',type:'mcq',text:'Pişmanlıkla yaşamak mı zor, yoksa riski alıp yanmak mı?',subtext:'Is it harder to live with regret or to take the risk and get burned?',options:['Pişmanlık','Yanmak','İkisi de zor']},
+      {id:'gl_q20',type:'mcq',text:'Seni en çok ne motive eder?',subtext:'What motivates you the most?',options:['Sevdiklerim','Başarma hissi','Özgürlük','Anlam & amaç']}
+    ]
+  },
+  {
+    id:'p_psikoloji001',name:'Psikoloji & İç Dünya',emoji:'🧠',
+    desc:'Kişinin kendisiyle ilişkisini ve iç dünyasını anlamak',
+    color:'#34d399',structure:'flat',categories:[],
+    questions:[
+      {id:'ps_q01',type:'mcq',text:'Kendini iyi tanıyor musun?',subtext:'Do you know yourself well?',options:['Evet, çok iyi','Kısmen','Hayır, hâlâ keşfediyorum']},
+      {id:'ps_q02',type:'mcq',text:'Başkalarının seni tanımlaması ile kendi tanımlamanın örtüşüyor mu?',subtext:'Does how others describe you match how you describe yourself?',options:['Evet, örtüşüyor','Hayır, çok farklı','Kısmen']},
+      {id:'ps_q03',type:'mcq',text:'Yalnız kaldığında aklına ilk ne gelir?',subtext:'What is the first thing that comes to your mind when you are alone?',options:['Yapacaklarım','Geçmiş anlar','Hiç boş kalmam','Sadece dinlenirim']},
+      {id:'ps_q04',type:'mcq',text:'Kendinle barışık mısın?',subtext:'Are you at peace with yourself?',options:['Evet','Hayır','Çalışıyorum üzerine']},
+      {id:'ps_q05',type:'mcq',text:'En çok hangi durumda gerçek sen çıkıyor ortaya?',subtext:'In which situation does the real you come out most?',options:['Stres altında','Mutlu anlarımda','Yalnızken','Sevdiklerimin yanında']},
+      {id:'ps_q06',type:'mcq',text:'Karar verirken ne ağır basar?',subtext:'What weighs most when making a decision?',options:['Mantık','His','İkisini dengelemeye çalışırım']},
+      {id:'ps_q07',type:'mcq',text:'Geçmişe mi takılırsın, geleceğe mi endişelenirsin, anda mı kalırsın?',subtext:'Do you dwell on the past, worry about the future, or stay in the present?',options:['Geçmiş','Gelecek','An']},
+      {id:'ps_q08',type:'mcq',text:'Bir sorunla karşılaştığında ilk tepkin ne?',subtext:'What is your first reaction when you face a problem?',options:['Hemen çözüme odaklanırım','Önce duyguyu yaşarım','Kaçarım']},
+      {id:'ps_q09',type:'mcq',text:'Eleştiriye nasıl tepki verirsin?',subtext:'How do you react to criticism?',options:['Savunmaya geçerim','Dinler, değerlendiririm','Çok etkilerim']},
+      {id:'ps_q10',type:'mcq',text:'Kafanda sürekli dönen bir soru var mı?',subtext:'Is there a question that keeps going around in your head?',options:['Evet, hep bir şeyler döner','Hayır, oldukça sakinim','Farkında bile değilim']},
+      {id:'ps_q11',type:'mcq',text:'En çok ne seni durdurur hayatta?',subtext:'What stops you the most in life?',options:['Başarısızlık korkusu','Yargılanma korkusu','Kayıp korkusu','Hiçbir şey']},
+      {id:'ps_q12',type:'mcq',text:'Kendine güvenin nereden geliyor?',subtext:'Where does your self-confidence come from?',options:['Başardıklarımdan','Sevdiklerimin desteğinden','İçimden','Henüz tam gelmiyor']},
+      {id:'ps_q13',type:'mcq',text:'Hayatında en çok kime güvenirsin?',subtext:'Who do you trust the most in your life?',options:['Kendime','Aileme','Arkadaşıma','Kimseye tam güvenmem']},
+      {id:'ps_q14',type:'mcq',text:'Bir şeyden çok korktuğunda ne yaparsın?',subtext:'What do you do when you are very afraid of something?',options:['Üzerine giderim','Kaçarım','Görmezden gelirim']},
+      {id:'ps_q15',type:'mcq',text:'Geçmişte seni en çok ne değiştirdi?',subtext:'What changed you the most in the past?',options:['Bir kayıp','Bir başarı','Bir insan','Bir hata']},
+      {id:'ps_q16',type:'mcq',text:'İç sesin sana genellikle ne söyler?',subtext:'What does your inner voice usually tell you?',options:['Yapabilirsin','Dikkatli ol','Sen kimsin ki','Hadi dene']},
+      {id:'ps_q17',type:'mcq',text:'Stresle nasıl başa çıkarsın?',subtext:'How do you cope with stress?',options:['Spor & hareket','Müzik & sanat','Uyku','Konuşmak','İçime atarım']},
+      {id:'ps_q18',type:'mcq',text:'Mutluluğun kaynağı daha çok nerede?',subtext:'Where does your happiness mostly come from?',options:['İlişkiler','Başarı & üretmek','Özgürlük & keşif','Huzur & sadelik']},
+      {id:'ps_q19',type:'mcq',text:'Kendine karşı adil misin?',subtext:'Are you fair to yourself?',options:['Evet','Hayır, çok sert davranırım','Hayır, çok müsamahalıyım']},
+      {id:'ps_q20',type:'mcq',text:'Seni en iyi anlatan bir kelime ne olurdu?',subtext:'What one word would best describe you?',options:['Güçlü','Hassas','Meraklı','Karmaşık','Özgür']}
+    ]
+  }
+];
+var FELSEFE_PROJECT={
+  id:'p_oldfelsefi',name:'Felsefi Anket',emoji:'🧠',
+  desc:'İnsan doğası, etik, toplum, varoluş üzerine derin sorular',
+  color:'#6ee7b7',structure:'cats',
+  categories:[
+    {id:'c_human',name:'İnsan Doğası',color:'#6ee7b7'},
+    {id:'c_ethics',name:'Etik & Değerler',color:'#fbbf24'},
+    {id:'c_society',name:'Toplum & Adalet',color:'#60a5fa'},
+    {id:'c_god',name:'Tanrı & Varoluş',color:'#a78bfa'},
+    {id:'c_knowledge',name:'Bilgi & Gerçek',color:'#f472b6'},
+    {id:'c_freedom',name:'Özgürlük & Güç',color:'#fb923c'},
+    {id:'c_bonus',name:'Bonus',color:'#34d399'}
+  ],
+  questions:[
+    {id:'oq_0', type:'mcq',text:'İnsanlar özünde iyi mi, yoksa kötü mü?',subtext:'Are people essentially good or bad?',options:['İyi','Kötü','Nötr'],catId:'c_human'},
+    {id:'oq_1', type:'mcq',text:'Özgür irade gerçek midir, yoksa her şey önceden belirlenmiş midir?',subtext:'Is free will real, or is everything predetermined?',options:['Özgür irade var','Herşey önceden belirlendi','İkiside var'],catId:'c_human'},
+    {id:'oq_2', type:'mcq',text:'İnsanı insan yapan şey aklımıdır yoksa duygularımı?',subtext:'What makes a person human is my mind or my feelings?',options:['Akıl','Duygu'],catId:'c_human'},
+    {id:'oq_3', type:'mcq',text:'İnsan doğası değişebilir mi, yoksa sabit midir?',subtext:'Can human nature change, or is it constant?',options:['Değişebilir','Sabittir'],catId:'c_human'},
+    {id:'oq_4', type:'mcq',text:'Doğru ve yanlışı kim belirler — İrade mi, Tanrı mı?',subtext:'Who determines right and wrong — Will or God?',options:['İrade','Tanrı'],catId:'c_ethics'},
+    {id:'oq_5', type:'mcq',text:'Mutlu olmak için ahlâklı olmak şart mıdır?',subtext:'Is it necessary to be moral to be happy?',options:['Evet / Şartır','Hayır / Şart değilir'],catId:'c_ethics'},
+    {id:'oq_6', type:'mcq',text:'Kötü bir amaç için iyi bir şey yapılabilir mi?',subtext:'Can something good be done for a bad purpose?',options:['Evet / Yapılabilir','Hayır / Yapılamaz'],catId:'c_ethics'},
+    {id:'oq_7', type:'mcq',text:'Vicdanınız mı, yoksa toplumun kuralları mı daha bağlayıcıdır?',subtext:'Is your conscience or the rules of society more binding?',options:['Vicdanım','Toplumun kuralları'],catId:'c_ethics'},
+    {id:'oq_8', type:'mcq',text:'Çoğunluğun istediği her zaman doğru mudur?',subtext:'Is it always true what the majority wants?',options:['Evet / Doğrudur','Hayır / Doğru değildir'],catId:'c_society'},
+    {id:'oq_9', type:'mcq',text:'Adaletsiz bir yasaya uymak zorunda mıyız?',subtext:'Do we have to comply with an unfair law?',options:['Evet','Hayır'],catId:'c_society'},
+    {id:'oq_10',type:'mcq',text:'Eşitlik mi, özgürlük mü daha önemlidir?',subtext:'Is equality or freedom more important?',options:['Eşitlik','Özgürlük'],catId:'c_society'},
+    {id:'oq_11',type:'mcq',text:'Devlet bireyin iyiliği için onun özgürlüğünü kısıtlayabilir mi?',subtext:'Can the state restrict the freedom of the individual for the good of the individual?',options:['Evet / Kısıtlayabilir','Hayır / Kısıtlayamaz'],catId:'c_society'},
+    {id:'oq_12',type:'mcq',text:'Bir insanın başarısı kendi çabasının mı, yoksa şansın mı ürünüdür?',subtext:'Seçenekler: Çaba / Şans',options:['Çaba','Şans'],catId:'c_society'},
+    {id:'oq_13',type:'mcq',text:'Toplumu bir arada tutan şey korku mu, sevgi mi?',subtext:'Seçenekler: Korku / Sevgi',options:['Korku','Sevgi'],catId:'c_society'},
+    {id:'oq_14',type:'mcq',text:'Tanrı yoksa, ahlâkın temeli ne olabilir?',subtext:'Without God, what could be the basis of morality?',options:['Akıl','Vicdan','Öz','Tanrı Vardır'],catId:'c_god'},
+    {id:'oq_15',type:'mcq',text:'İnsan hayatının anlamı var mıdır, yoksa biz mi anlam yükleriz?',subtext:'Does human life have a meaning, or do we have meaning?',options:['Hayatın bir anlamı var','Biz bir anlam yüklüyoruz'],catId:'c_god'},
+    {id:'oq_16',type:'mcq',text:'Bütün evren tek bir amaca göre mi yaratıldı?',subtext:'Was the whole universe created for a single purpose?',options:['Evet','Hayır'],catId:'c_god'},
+    {id:'oq_17',type:'mcq',text:'Gerçek herkes için aynı mıdır?',subtext:'Is the truth the same for everyone?',options:['Evet / Aynıdır','Hayır / Aynı değildir'],catId:'c_knowledge'},
+    {id:'oq_18',type:'mcq',text:'Hiçbir şeyi kesin olarak bilebilir miyiz?',subtext:'Can we know nothing for sure?',options:['Evet / Bilebiliriz','Hayır / Bilemeyiz'],catId:'c_knowledge'},
+    {id:'oq_19',type:'mcq',text:'Acı veren bir gerçek mi, yoksa rahatlatıcı bir yalanımı tercih ederdin?',subtext:'Would you prefer a painful truth or a comforting lie of mine?',options:['Acı veren, Gerçek','Rahatlatıcak, Yalan'],catId:'c_knowledge'},
+    {id:'oq_20',type:'mcq',text:'Tam özgürlük mümkün müdür, yoksa her zaman bir sınır var mıdır?',subtext:'Is complete freedom possible, or is there always a limit?',options:['Evet / Tam özgürlük, Mümkün','Hayır / Her zaman, Sınır var'],catId:'c_freedom'},
+    {id:'oq_21',type:'mcq',text:'Güç insanı bozar mı, yoksa sadece içinde yatanları ortayamı çıkarır?',subtext:'Does power corrupt people, or does it only reveal what is in it?',options:['Bozar','Ortaya çıkarır'],catId:'c_freedom'},
+    {id:'oq_22',type:'mcq',text:'Boyun eğmek mi, yoksa özgürce yanılmak mı daha insancadır?',subtext:'Is it more humane to submit or to be freely wrong?',options:['Boyun eğmek','Özgürce yanılmak'],catId:'c_freedom'},
+    {id:'oq_23',type:'mcq',text:'Hayatında en çok neyin peşindesin?',subtext:'What are you most after in your life?',type:'text',catId:'c_bonus'},
+    {id:'oq_24',type:'mcq',text:'Hayatında en çok neyin peşindesin — Anlam, Başarı, Mutluluk?',subtext:'What are you after the most in your life? — Meaning, Success, Happiness?',options:['Anlam','Başarı','Mutluluk'],catId:'c_bonus'},
+    {id:'oq_25',type:'mcq',text:'Sence insanlar temelde yalnız mı, yoksa bağlantı içinde mi yaşıyor?',subtext:'Do you think people basically live alone or connected?',options:['Yalnız','Bağlantı içinde'],catId:'c_bonus'},
+    {id:'oq_26',type:'mcq',text:'Kitap okurmusun? Seni en çok hangi kitap etkiledi?',subtext:'Do you read a book? Which book impressed you the most?',options:['Evet, etkileyeni var','Evet, ama beni etkileyen kitap olmadı','Pek kitap okumam'],catId:'c_bonus'},
+    {id:'oq_27',type:'mcq',text:'Hiç tamamen yanlış olduğunu sonradan anladığın güçlü bir fikrin oldu mu?',subtext:'Have you ever had a strong idea that you later realized that it was completely wrong?',options:['Evet oldu','Hayır olmadı'],catId:'c_bonus'},
+    {id:'oq_28',type:'text',text:'Bir insan için en değerli şeyin ne olduğunu düşünüyorsun?',subtext:'What do you think is the most valuable thing for a person?',catId:'c_bonus'},
+    {id:'oq_29',type:'mcq',text:'Bir insan için en değerli şeyin ne olduğunu düşünüyorsun — Zeka mı, Empati mi?',subtext:'What do you think is the most valuable thing for a person — intelligence or empathy?',options:['Zeka','Empati'],catId:'c_bonus'},
+    {id:'oq_30',type:'mcq',text:'Seninle aynı fikirde olmayan biriyle nasıl başa çıkıyorsun?',subtext:'How do you deal with someone who disagrees with you?',options:['Manipüle ederim','Tartışırım','Anlamaya çalışırım','Geçip giderim'],catId:'c_bonus'},
+    {id:'oq_31',type:'mcq',text:'Hayatta en çok kimi ya da neyi kaybetmekten korkuyorsun?',subtext:'Who or what are you most afraid of losing in life?',options:['Yakınlarımı','Kendimi','Özgürlüğümü'],catId:'c_bonus'},
+    {id:'oq_32',type:'mcq',text:'10 yıl sonra nerede olmak istiyorsun?',subtext:'Where do you want to be in 10 years?',options:['Hedefim var','Hanüz bilmiyorum'],catId:'c_bonus'}
+  ]
+};
+
+var ALL_DEFAULT=[FELSEFE_PROJECT].concat(DEFAULT_PROJECTS);
+ALL_DEFAULT.forEach(function(dp){
+  if(!db.projects.find(function(p){return p.id===dp.id})){
+    db.projects.push(dp);
+  }
+});
+save();
+
+// Init nav labels from saved lang
+setLang(appLang);
+go('home');
+</script>
+</body>
+</html>
